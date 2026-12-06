@@ -1,0 +1,689 @@
+{
+  "assets/projects/abdullah/ctcomm/cover.webp": {
+    "sig": "2026-11-04T13:52:38.648Z|2694578|/api/media/file/simpletouch-01-cover-1400x788.png|80|v1",
+    "width": 960,
+    "height": 540
+  },
+  "assets/projects/abdullah/ctcomm/img-01.webp": {
+    "sig": "2026-11-04T13:53:38.335Z|1545108|/api/media/file/simpletouch-02-multistream-recordings-1400x788.png|80|v1|dup:2026-11-04T13:52:38.648Z|2694578|/api/media/file/simpletouch-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/ctcomm/img-02.webp": {
+    "sig": "2026-11-04T13:54:33.224Z|1348094|/api/media/file/simpletouch-03-quality-assurance-1400x788.png|80|v1|dup:2026-11-04T13:52:38.648Z|2694578|/api/media/file/simpletouch-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/ctcomm/img-03.webp": {
+    "sig": "2026-11-04T13:54:59.308Z|1527130|/api/media/file/simpletouch-04-ai-analytics-1400x788.png|80|v1|dup:2026-11-04T13:52:38.648Z|2694578|/api/media/file/simpletouch-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/ctcomm/img-04.webp": {
+    "sig": "2026-11-04T13:55:37.305Z|2887413|/api/media/file/simpletouch-05-ai-policies-matrix-1400x788.png|80|v1|dup:2026-11-04T13:52:38.648Z|2694578|/api/media/file/simpletouch-01-cover.png",
+    "dup": true
+  },
+  "assets/projects/abdullah/ctcomm/og.jpg": {
+    "sig": "2026-11-04T13:52:38.648Z|2694578|/api/media/file/simpletouch-01-cover-1400x788.png|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/abdullah/dar-al-mesbah/cover.webp": {
+    "sig": "2026-11-04T16:39:56.667Z|2961120|/api/media/file/dar-almesbah-01-cover-1400x788.png|80|v1",
+    "width": 960,
+    "height": 540
+  },
+  "assets/projects/abdullah/dar-al-mesbah/img-01.webp": {
+    "sig": "2026-11-04T16:39:41.299Z|2066702|/api/media/file/dar-almesbah-02-services-taxonomy-1400x788.png|80|v1|dup:2026-11-04T16:39:56.667Z|2961120|/api/media/file/dar-almesbah-01-cover.png",
+    "dup": true
+  },
+  "assets/projects/abdullah/dar-al-mesbah/img-02.webp": {
+    "sig": "2026-11-04T16:39:45.081Z|2938624|/api/media/file/dar-almesbah-03-portfolio-gallery-1400x788.png|80|v1|dup:2026-11-04T16:39:56.667Z|2961120|/api/media/file/dar-almesbah-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/dar-al-mesbah/img-03.webp": {
+    "sig": "2026-11-04T16:39:49.172Z|2680259|/api/media/file/dar-almesbah-04-case-study-detail-1400x788.png|80|v1|dup:2026-11-04T16:39:56.667Z|2961120|/api/media/file/dar-almesbah-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/dar-al-mesbah/og.jpg": {
+    "sig": "2026-11-04T16:39:56.667Z|2961120|/api/media/file/dar-almesbah-01-cover-1400x788.png|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/abdullah/fletrax/cover.webp": {
+    "sig": "2026-11-04T19:08:02.356Z|3324169|/api/media/file/fletrax-01-cover-1400x788.png|80|v1",
+    "width": 960,
+    "height": 540
+  },
+  "assets/projects/abdullah/fletrax/img-01.webp": {
+    "sig": "2026-11-04T19:08:06.468Z|2227322|/api/media/file/fletrax-02-telematics-dashboard-1400x788.png|80|v1|dup:2026-11-04T19:08:02.356Z|3324169|/api/media/file/fletrax-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/fletrax/img-02.webp": {
+    "sig": "2026-11-04T19:08:10.956Z|3529705|/api/media/file/fletrax-03-gis-fleet-tracking-1400x788.png|80|v1|dup:2026-11-04T19:08:02.356Z|3324169|/api/media/file/fletrax-01-cover.png",
+    "dup": true
+  },
+  "assets/projects/abdullah/fletrax/img-03.webp": {
+    "sig": "2026-11-04T19:08:14.926Z|2174802|/api/media/file/fletrax-04-fleet-configuration-1400x788.png|80|v1|dup:2026-11-04T19:08:02.356Z|3324169|/api/media/file/fletrax-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/fletrax/img-04.webp": {
+    "sig": "2026-11-04T19:07:59.226Z|2625453|/api/media/file/fletrax-05-state-architecture-1400x788.png|80|v1|dup:2026-11-04T19:08:02.356Z|3324169|/api/media/file/fletrax-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/fletrax/og.jpg": {
+    "sig": "2026-11-04T19:08:02.356Z|3324169|/api/media/file/fletrax-01-cover-1400x788.png|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/abdullah/kids-zone/cover.webp": {
+    "sig": "2026-06-04T08:43:23.349Z|587075|/api/media/file/Screenshot_20240831-010458.png|80|v1",
+    "width": 960,
+    "height": 720
+  },
+  "assets/projects/abdullah/kids-zone/img-01.webp": {
+    "sig": "2026-06-04T08:43:24.102Z|135527|/api/media/file/Screenshot_20240831-010505.png|80|v1|dup:2026-06-04T08:43:23.349Z|587075|/api/media/file/Screenshot_20240831-010458.png",
+    "width": 1080,
+    "height": 2400
+  },
+  "assets/projects/abdullah/kids-zone/img-02.webp": {
+    "sig": "2026-06-04T08:43:24.787Z|204876|/api/media/file/Screenshot_20240902-212233.png|80|v1|dup:2026-06-04T08:43:23.349Z|587075|/api/media/file/Screenshot_20240831-010458.png",
+    "width": 1080,
+    "height": 2400
+  },
+  "assets/projects/abdullah/kids-zone/img-03.webp": {
+    "sig": "2026-07-07T19:07:00.671Z|109075|/api/media/file/Screenshot_20240917-213909.png|80|v1|dup:2026-06-04T08:43:23.349Z|587075|/api/media/file/Screenshot_20240831-010458.png",
+    "width": 1080,
+    "height": 2400
+  },
+  "assets/projects/abdullah/kids-zone/img-04.webp": {
+    "sig": "2026-07-07T19:07:01.017Z|146957|/api/media/file/Screenshot_20240917-213927.png|80|v1|dup:2026-06-04T08:43:23.349Z|587075|/api/media/file/Screenshot_20240831-010458.png",
+    "width": 1080,
+    "height": 3614
+  },
+  "assets/projects/abdullah/kids-zone/og.jpg": {
+    "sig": "2026-06-04T08:43:23.349Z|587075|/api/media/file/Screenshot_20240831-010458.png|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/abdullah/matt3am/cover.webp": {
+    "sig": "2026-11-01T15:13:38.712Z|5555941|/api/media/file/matt3am-01-cover-1400x788.png|80|v1",
+    "width": 960,
+    "height": 540
+  },
+  "assets/projects/abdullah/matt3am/img-01.webp": {
+    "sig": "2026-11-01T15:25:58.203Z|3731321|/api/media/file/matt3am-02-order-builder-1400x788.png|80|v1|dup:2026-11-01T15:13:38.712Z|5555941|/api/media/file/matt3am-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/matt3am/img-02.webp": {
+    "sig": "2026-11-01T15:26:03.176Z|3532122|/api/media/file/matt3am-03-floor-kitchen-1400x788.png|80|v1|dup:2026-11-01T15:13:38.712Z|5555941|/api/media/file/matt3am-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/matt3am/img-03.webp": {
+    "sig": "2026-11-01T15:26:07.939Z|6244901|/api/media/file/matt3am-04-qr-menu-1400x788.png|80|v1|dup:2026-11-01T15:13:38.712Z|5555941|/api/media/file/matt3am-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/matt3am/img-04.webp": {
+    "sig": "2026-11-01T15:26:11.913Z|3138526|/api/media/file/matt3am-05-cashier-orders-1400x788.png|80|v1|dup:2026-11-01T15:13:38.712Z|5555941|/api/media/file/matt3am-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/matt3am/img-05.webp": {
+    "sig": "2026-11-01T15:26:15.557Z|3099854|/api/media/file/matt3am-06-inventory-1400x788.png|80|v1|dup:2026-11-01T15:13:38.712Z|5555941|/api/media/file/matt3am-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/matt3am/og.jpg": {
+    "sig": "2026-11-01T15:13:38.712Z|5555941|/api/media/file/matt3am-01-cover-1400x788.png|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/abdullah/moumin-designer/cover.webp": {
+    "sig": "2026-11-04T22:29:47.238Z|977318|/api/media/file/muomen-01-cover-1400x788.png|80|v1",
+    "width": 960,
+    "height": 540
+  },
+  "assets/projects/abdullah/moumin-designer/img-01.webp": {
+    "sig": "2026-11-04T22:29:48.979Z|1137653|/api/media/file/muomen-02-multilingual-presence-1400x788.png|80|v1|dup:2026-11-04T22:29:47.238Z|977318|/api/media/file/muomen-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/moumin-designer/img-02.webp": {
+    "sig": "2026-11-04T22:29:51.737Z|1559371|/api/media/file/muomen-03-behance-showcase-1400x788.png|80|v1|dup:2026-11-04T22:29:47.238Z|977318|/api/media/file/muomen-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/moumin-designer/img-03.webp": {
+    "sig": "2026-11-04T22:29:53.172Z|963069|/api/media/file/muomen-04-elearning-commerce-1400x788.png|80|v1|dup:2026-11-04T22:29:47.238Z|977318|/api/media/file/muomen-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/moumin-designer/og.jpg": {
+    "sig": "2026-11-04T22:29:47.238Z|977318|/api/media/file/muomen-01-cover-1400x788.png|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/abdullah/mugtareb/cover.webp": {
+    "sig": "2026-06-22T13:33:28.801Z|1817944|/api/media/file/screencapture-mugtareb-2026-05-06-19_16_28-1400x1358.png|80|v1",
+    "width": 960,
+    "height": 720
+  },
+  "assets/projects/abdullah/mugtareb/og.jpg": {
+    "sig": "2026-06-22T13:33:28.801Z|1817944|/api/media/file/screencapture-mugtareb-2026-05-06-19_16_28-1400x1358.png|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/abdullah/safaraq/cover.webp": {
+    "sig": "2026-11-03T21:32:38.238Z|3320531|/api/media/file/safaraq-01-cover-1400x788.png|80|v1",
+    "width": 960,
+    "height": 540
+  },
+  "assets/projects/abdullah/safaraq/img-01.webp": {
+    "sig": "2026-11-03T21:33:07.141Z|2251327|/api/media/file/safaraq-02-tour-programs-1400x788.png|80|v1|dup:2026-11-03T21:32:38.238Z|3320531|/api/media/file/safaraq-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/safaraq/img-02.webp": {
+    "sig": "2026-11-03T21:33:44.020Z|2240445|/api/media/file/safaraq-03-daily-excursions-1400x788.png|80|v1|dup:2026-11-03T21:32:38.238Z|3320531|/api/media/file/safaraq-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/safaraq/img-03.webp": {
+    "sig": "2026-11-03T21:34:58.426Z|1670359|/api/media/file/safaraq-04-flight-booking-1400x788.png|80|v1|dup:2026-11-03T21:32:38.238Z|3320531|/api/media/file/safaraq-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/safaraq/img-04.webp": {
+    "sig": "2026-11-03T21:35:29.771Z|2861448|/api/media/file/safaraq-05-vip-chauffeur-1400x788.png|80|v1|dup:2026-11-03T21:32:38.238Z|3320531|/api/media/file/safaraq-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/safaraq/og.jpg": {
+    "sig": "2026-11-03T21:32:38.238Z|3320531|/api/media/file/safaraq-01-cover-1400x788.png|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/abdullah/spirit-pharmacy/cover.webp": {
+    "sig": "2026-11-04T16:15:49.105Z|3579620|/api/media/file/spirit-01-cover-1400x788.png|80|v1",
+    "width": 960,
+    "height": 540
+  },
+  "assets/projects/abdullah/spirit-pharmacy/img-01.webp": {
+    "sig": "2026-11-04T16:15:51.309Z|1798405|/api/media/file/spirit-02-product-catalog-1400x788.png|80|v1|dup:2026-11-04T16:15:49.105Z|3579620|/api/media/file/spirit-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/spirit-pharmacy/img-02.webp": {
+    "sig": "2026-11-04T16:15:53.374Z|1591867|/api/media/file/spirit-03-product-detail-bnpl-1400x788.png|80|v1|dup:2026-11-04T16:15:49.105Z|3579620|/api/media/file/spirit-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/spirit-pharmacy/img-03.webp": {
+    "sig": "2026-11-04T16:15:55.404Z|1312823|/api/media/file/spirit-04-cart-zustand-state-1400x788.png|80|v1|dup:2026-11-04T16:15:49.105Z|3579620|/api/media/file/spirit-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/spirit-pharmacy/img-04.webp": {
+    "sig": "2026-11-04T16:15:57.614Z|2760820|/api/media/file/spirit-05-mobile-commerce-1400x788.png|80|v1|dup:2026-11-04T16:15:49.105Z|3579620|/api/media/file/spirit-01-cover.png",
+    "width": 1400,
+    "height": 788
+  },
+  "assets/projects/abdullah/spirit-pharmacy/og.jpg": {
+    "sig": "2026-11-04T16:15:49.105Z|3579620|/api/media/file/spirit-01-cover-1400x788.png|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/abdullah/tebadul/cover.webp": {
+    "sig": "2026-05-08T11:34:27.107Z|623573|/api/media/file/Screenshot%202026-05-08%20141619-1400x686.png|80|v1",
+    "width": 960,
+    "height": 470
+  },
+  "assets/projects/abdullah/tebadul/img-01.webp": {
+    "sig": "2026-05-08T11:35:00.505Z|2019367|/api/media/file/screencapture-tebadul-en-buyer-requests-2026-05-08-14_21_40-1400x2829.png|80|v1|dup:2026-05-08T11:34:27.107Z|623573|/api/media/file/Screenshot%202026-05-08%20141619.png",
+    "width": 1400,
+    "height": 2829
+  },
+  "assets/projects/abdullah/tebadul/og.jpg": {
+    "sig": "2026-05-08T11:34:27.107Z|623573|/api/media/file/Screenshot%202026-05-08%20141619-1400x686.png|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/muomen/alrawi-real-estate-landing-page-design/cover.webp": {
+    "sig": "2026-08-02T13:06:16.747Z|3161465|/api/media/file/alrawi-real-estate-landing-2.png|80|v1",
+    "width": 960,
+    "height": 720
+  },
+  "assets/projects/muomen/alrawi-real-estate-landing-page-design/img-01.webp": {
+    "sig": "2026-08-02T13:06:16.747Z|3161465|/api/media/file/alrawi-real-estate-landing-2.png|80|v1",
+    "width": 1400,
+    "height": 4101
+  },
+  "assets/projects/muomen/alrawi-real-estate-landing-page-design/og.jpg": {
+    "sig": "2026-08-02T13:06:16.747Z|3161465|/api/media/file/alrawi-real-estate-landing-2.png|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/muomen/carousel-post-for-book-store/cover.webp": {
+    "sig": "2026-08-02T15:55:44.672Z|2076698|/api/media/file/carousel-post-img-2-1280x533.jpg|80|v1",
+    "width": 960,
+    "height": 400
+  },
+  "assets/projects/muomen/carousel-post-for-book-store/img-01.webp": {
+    "sig": "2026-08-02T15:55:44.672Z|2076698|/api/media/file/carousel-post-img-2-1280x533.jpg|80|v1",
+    "width": 1280,
+    "height": 533
+  },
+  "assets/projects/muomen/carousel-post-for-book-store/img-02.webp": {
+    "sig": "2026-08-02T15:55:44.343Z|2793297|/api/media/file/carousel-post-img-3-1280x533.jpg|80|v1|dup:2026-08-02T15:55:44.672Z|2076698|/api/media/file/carousel-post-img-2.jpg",
+    "width": 1280,
+    "height": 533
+  },
+  "assets/projects/muomen/carousel-post-for-book-store/img-03.webp": {
+    "sig": "2026-08-02T15:55:44.008Z|3202949|/api/media/file/carousel-post-img-4-1280x533.jpg|80|v1|dup:2026-08-02T15:55:44.672Z|2076698|/api/media/file/carousel-post-img-2.jpg",
+    "width": 1280,
+    "height": 533
+  },
+  "assets/projects/muomen/carousel-post-for-book-store/img-04.webp": {
+    "sig": "2026-08-02T15:55:43.670Z|1577738|/api/media/file/carousel-post-img-5-1280x533.jpg|80|v1|dup:2026-08-02T15:55:44.672Z|2076698|/api/media/file/carousel-post-img-2.jpg",
+    "width": 1280,
+    "height": 533
+  },
+  "assets/projects/muomen/carousel-post-for-book-store/img-05.webp": {
+    "sig": "2026-08-02T15:55:43.342Z|2371366|/api/media/file/carousel-post-img-6-1280x533.jpg|80|v1|dup:2026-08-02T15:55:44.672Z|2076698|/api/media/file/carousel-post-img-2.jpg",
+    "width": 1280,
+    "height": 533
+  },
+  "assets/projects/muomen/carousel-post-for-book-store/img-06.webp": {
+    "sig": "2026-08-02T15:55:43.009Z|1963316|/api/media/file/carousel-post-img-7-1280x533.jpg|80|v1|dup:2026-08-02T15:55:44.672Z|2076698|/api/media/file/carousel-post-img-2.jpg",
+    "width": 1280,
+    "height": 533
+  },
+  "assets/projects/muomen/carousel-post-for-book-store/img-07.webp": {
+    "sig": "2026-08-02T15:55:42.683Z|2239705|/api/media/file/carousel-post-img-8-1280x533.jpg|80|v1|dup:2026-08-02T15:55:44.672Z|2076698|/api/media/file/carousel-post-img-2.jpg",
+    "width": 1280,
+    "height": 533
+  },
+  "assets/projects/muomen/carousel-post-for-book-store/og.jpg": {
+    "sig": "2026-08-02T15:55:44.672Z|2076698|/api/media/file/carousel-post-img-2-1280x533.jpg|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/muomen/fnyan-coffee-logo-brand-identity-design/cover.webp": {
+    "sig": "2026-08-02T15:55:31.306Z|41504260|/api/media/file/fnyan-img-2-1280x5828.jpg|80|v1",
+    "width": 960,
+    "height": 720
+  },
+  "assets/projects/muomen/fnyan-coffee-logo-brand-identity-design/img-01.webp": {
+    "sig": "2026-08-02T15:55:31.306Z|41504260|/api/media/file/fnyan-img-2-1280x5828.jpg|80|v1",
+    "width": 1280,
+    "height": 5828
+  },
+  "assets/projects/muomen/fnyan-coffee-logo-brand-identity-design/og.jpg": {
+    "sig": "2026-08-02T15:55:31.306Z|41504260|/api/media/file/fnyan-img-2-1280x5828.jpg|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/muomen/food-social-media-design/cover.webp": {
+    "sig": "2026-08-02T15:55:30.215Z|1716152|/api/media/file/food-social-img-2-1280x1989.jpg|80|v1",
+    "width": 960,
+    "height": 720
+  },
+  "assets/projects/muomen/food-social-media-design/img-01.webp": {
+    "sig": "2026-08-02T15:55:30.215Z|1716152|/api/media/file/food-social-img-2-1280x1989.jpg|80|v1",
+    "width": 1280,
+    "height": 1989
+  },
+  "assets/projects/muomen/food-social-media-design/og.jpg": {
+    "sig": "2026-08-02T15:55:30.215Z|1716152|/api/media/file/food-social-img-2-1280x1989.jpg|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/muomen/future-he-logo-visual-identity-design/cover.webp": {
+    "sig": "2026-08-02T15:55:26.241Z|4783690|/api/media/file/future-he-img-2-1280x8542.jpg|80|v1",
+    "width": 960,
+    "height": 720
+  },
+  "assets/projects/muomen/future-he-logo-visual-identity-design/img-01.webp": {
+    "sig": "2026-08-02T15:55:26.241Z|4783690|/api/media/file/future-he-img-2-1280x8542.jpg|80|v1",
+    "width": 1280,
+    "height": 8542
+  },
+  "assets/projects/muomen/future-he-logo-visual-identity-design/og.jpg": {
+    "sig": "2026-08-02T15:55:26.241Z|4783690|/api/media/file/future-he-img-2-1280x8542.jpg|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/cover.webp": {
+    "sig": "2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2-1280x905.jpg|80|v1",
+    "width": 960,
+    "height": 679
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-01.webp": {
+    "sig": "2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2-1280x905.jpg|80|v1",
+    "width": 1280,
+    "height": 905
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-02.webp": {
+    "sig": "2026-08-02T15:55:50.694Z|2551464|/api/media/file/hzaya-3-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-03.webp": {
+    "sig": "2026-08-02T15:55:50.346Z|2371282|/api/media/file/hzaya-4-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-04.webp": {
+    "sig": "2026-08-02T15:55:50.001Z|2599440|/api/media/file/hzaya-5-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-05.webp": {
+    "sig": "2026-08-02T15:55:49.640Z|2689268|/api/media/file/hzaya-6-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-06.webp": {
+    "sig": "2026-08-02T15:55:49.290Z|2333948|/api/media/file/hzaya-7-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-07.webp": {
+    "sig": "2026-08-02T15:55:48.944Z|2378173|/api/media/file/hzaya-8-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-08.webp": {
+    "sig": "2026-08-02T15:55:48.597Z|2576235|/api/media/file/hzaya-9-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-09.webp": {
+    "sig": "2026-08-02T15:55:48.248Z|1252758|/api/media/file/hzaya-10-1280x905.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 905
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-10.webp": {
+    "sig": "2026-08-02T15:55:47.888Z|2384586|/api/media/file/hzaya-11-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-11.webp": {
+    "sig": "2026-08-02T15:55:47.543Z|2637927|/api/media/file/hzaya-12-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-12.webp": {
+    "sig": "2026-08-02T15:55:47.191Z|2464214|/api/media/file/hzaya-13-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-13.webp": {
+    "sig": "2026-08-02T15:55:46.825Z|2608871|/api/media/file/hzaya-14-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-14.webp": {
+    "sig": "2026-08-02T15:55:46.455Z|2794422|/api/media/file/hzaya-15-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-15.webp": {
+    "sig": "2026-08-02T15:55:46.104Z|2620191|/api/media/file/hzaya-16-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-16.webp": {
+    "sig": "2026-08-02T15:55:45.732Z|2315093|/api/media/file/hzaya-17-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-17.webp": {
+    "sig": "2026-08-02T15:55:45.386Z|2424177|/api/media/file/hzaya-18-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/img-18.webp": {
+    "sig": "2026-08-02T15:55:45.023Z|2391561|/api/media/file/hzaya-19-1280x453.jpg|80|v1|dup:2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2.jpg",
+    "width": 1280,
+    "height": 453
+  },
+  "assets/projects/muomen/hzaya-brand-guidlines/og.jpg": {
+    "sig": "2026-08-02T15:55:51.059Z|1157072|/api/media/file/hzaya-2-1280x905.jpg|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/muomen/logo-folio-2/cover.webp": {
+    "sig": "2026-08-02T15:55:28.862Z|596983|/api/media/file/logo-folio-2-img-2-1280x988.png|80|v1",
+    "width": 960,
+    "height": 720
+  },
+  "assets/projects/muomen/logo-folio-2/img-01.webp": {
+    "sig": "2026-08-02T15:55:28.862Z|596983|/api/media/file/logo-folio-2-img-2-1280x988.png|80|v1",
+    "width": 1280,
+    "height": 988
+  },
+  "assets/projects/muomen/logo-folio-2/img-02.webp": {
+    "sig": "2026-08-02T15:55:28.529Z|263130|/api/media/file/logo-folio-2-img-3-1280x987.jpg|80|v1|dup:2026-08-02T15:55:28.862Z|596983|/api/media/file/logo-folio-2-img-2.png",
+    "width": 1280,
+    "height": 987
+  },
+  "assets/projects/muomen/logo-folio-2/img-03.webp": {
+    "sig": "2026-08-02T15:55:28.244Z|340639|/api/media/file/logo-folio-2-img-4-1280x987.jpg|80|v1|dup:2026-08-02T15:55:28.862Z|596983|/api/media/file/logo-folio-2-img-2.png",
+    "width": 1280,
+    "height": 987
+  },
+  "assets/projects/muomen/logo-folio-2/img-04.webp": {
+    "sig": "2026-08-02T15:55:27.699Z|435419|/api/media/file/logo-folio-2-img-5-1280x987.jpg|80|v1|dup:2026-08-02T15:55:28.862Z|596983|/api/media/file/logo-folio-2-img-2.png",
+    "width": 1280,
+    "height": 987
+  },
+  "assets/projects/muomen/logo-folio-2/img-05.webp": {
+    "sig": "2026-08-02T15:55:27.413Z|341732|/api/media/file/logo-folio-2-img-6-1280x987.jpg|80|v1|dup:2026-08-02T15:55:28.862Z|596983|/api/media/file/logo-folio-2-img-2.png",
+    "width": 1280,
+    "height": 987
+  },
+  "assets/projects/muomen/logo-folio-2/img-06.webp": {
+    "sig": "2026-08-02T15:55:27.125Z|427930|/api/media/file/logo-folio-2-img-7-1280x987.jpg|80|v1|dup:2026-08-02T15:55:28.862Z|596983|/api/media/file/logo-folio-2-img-2.png",
+    "width": 1280,
+    "height": 987
+  },
+  "assets/projects/muomen/logo-folio-2/img-07.webp": {
+    "sig": "2026-08-02T15:55:26.840Z|360138|/api/media/file/logo-folio-2-img-8-1280x987.jpg|80|v1|dup:2026-08-02T15:55:28.862Z|596983|/api/media/file/logo-folio-2-img-2.png",
+    "width": 1280,
+    "height": 987
+  },
+  "assets/projects/muomen/logo-folio-2/img-08.webp": {
+    "sig": "2026-08-02T15:55:26.555Z|200426|/api/media/file/logo-folio-2-img-9-1280x988.jpg|80|v1|dup:2026-08-02T15:55:28.862Z|596983|/api/media/file/logo-folio-2-img-2.png",
+    "width": 1280,
+    "height": 988
+  },
+  "assets/projects/muomen/logo-folio-2/og.jpg": {
+    "sig": "2026-08-02T15:55:28.862Z|596983|/api/media/file/logo-folio-2-img-2-1280x988.png|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/muomen/logo-folio-2024-brand-identity-collection/cover.webp": {
+    "sig": "2026-08-02T15:55:42.354Z|697154|/api/media/file/logo-folio-2024-img-2-1280x640.jpg|80|v1",
+    "width": 960,
+    "height": 480
+  },
+  "assets/projects/muomen/logo-folio-2024-brand-identity-collection/img-01.webp": {
+    "sig": "2026-08-02T15:55:42.354Z|697154|/api/media/file/logo-folio-2024-img-2-1280x640.jpg|80|v1",
+    "width": 1280,
+    "height": 640
+  },
+  "assets/projects/muomen/logo-folio-2024-brand-identity-collection/img-02.webp": {
+    "sig": "2026-08-02T15:55:41.991Z|365335|/api/media/file/logo-folio-2024-img-3-1280x640.jpg|80|v1|dup:2026-08-02T15:55:42.354Z|697154|/api/media/file/logo-folio-2024-img-2.jpg",
+    "width": 1280,
+    "height": 640
+  },
+  "assets/projects/muomen/logo-folio-2024-brand-identity-collection/img-03.webp": {
+    "sig": "2026-08-02T15:55:41.634Z|297093|/api/media/file/logo-folio-2024-img-4-1280x640.jpg|80|v1|dup:2026-08-02T15:55:42.354Z|697154|/api/media/file/logo-folio-2024-img-2.jpg",
+    "width": 1280,
+    "height": 640
+  },
+  "assets/projects/muomen/logo-folio-2024-brand-identity-collection/img-04.webp": {
+    "sig": "2026-08-02T15:55:41.276Z|244322|/api/media/file/logo-folio-2024-img-5-1280x640.jpg|80|v1|dup:2026-08-02T15:55:42.354Z|697154|/api/media/file/logo-folio-2024-img-2.jpg",
+    "width": 1280,
+    "height": 640
+  },
+  "assets/projects/muomen/logo-folio-2024-brand-identity-collection/img-05.webp": {
+    "sig": "2026-08-02T15:55:40.907Z|171772|/api/media/file/logo-folio-2024-img-6-1280x640.jpg|80|v1|dup:2026-08-02T15:55:42.354Z|697154|/api/media/file/logo-folio-2024-img-2.jpg",
+    "width": 1280,
+    "height": 640
+  },
+  "assets/projects/muomen/logo-folio-2024-brand-identity-collection/img-06.webp": {
+    "sig": "2026-08-02T15:55:40.525Z|254086|/api/media/file/logo-folio-2024-img-7-1280x640.jpg|80|v1|dup:2026-08-02T15:55:42.354Z|697154|/api/media/file/logo-folio-2024-img-2.jpg",
+    "width": 1280,
+    "height": 640
+  },
+  "assets/projects/muomen/logo-folio-2024-brand-identity-collection/img-07.webp": {
+    "sig": "2026-08-02T15:55:40.147Z|225265|/api/media/file/logo-folio-2024-img-8-1280x640.jpg|80|v1|dup:2026-08-02T15:55:42.354Z|697154|/api/media/file/logo-folio-2024-img-2.jpg",
+    "width": 1280,
+    "height": 640
+  },
+  "assets/projects/muomen/logo-folio-2024-brand-identity-collection/img-08.webp": {
+    "sig": "2026-08-02T15:55:39.788Z|228098|/api/media/file/logo-folio-2024-img-9-1280x640.jpg|80|v1|dup:2026-08-02T15:55:42.354Z|697154|/api/media/file/logo-folio-2024-img-2.jpg",
+    "width": 1280,
+    "height": 640
+  },
+  "assets/projects/muomen/logo-folio-2024-brand-identity-collection/img-09.webp": {
+    "sig": "2026-08-02T15:55:39.427Z|353799|/api/media/file/logo-folio-2024-img-10-1280x640.jpg|80|v1|dup:2026-08-02T15:55:42.354Z|697154|/api/media/file/logo-folio-2024-img-2.jpg",
+    "width": 1280,
+    "height": 640
+  },
+  "assets/projects/muomen/logo-folio-2024-brand-identity-collection/img-10.webp": {
+    "sig": "2026-08-02T15:55:39.064Z|873488|/api/media/file/logo-folio-2024-img-11-1280x640.jpg|80|v1|dup:2026-08-02T15:55:42.354Z|697154|/api/media/file/logo-folio-2024-img-2.jpg",
+    "width": 1280,
+    "height": 640
+  },
+  "assets/projects/muomen/logo-folio-2024-brand-identity-collection/og.jpg": {
+    "sig": "2026-08-02T15:55:42.354Z|697154|/api/media/file/logo-folio-2024-img-2-1280x640.jpg|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/muomen/padel-social-media-design/cover.webp": {
+    "sig": "2026-08-02T15:55:29.898Z|1992807|/api/media/file/padel-social-img-2-1280x2078.jpg|80|v1",
+    "width": 960,
+    "height": 720
+  },
+  "assets/projects/muomen/padel-social-media-design/img-01.webp": {
+    "sig": "2026-08-02T15:55:29.898Z|1992807|/api/media/file/padel-social-img-2-1280x2078.jpg|80|v1",
+    "width": 1280,
+    "height": 2078
+  },
+  "assets/projects/muomen/padel-social-media-design/og.jpg": {
+    "sig": "2026-08-02T15:55:29.898Z|1992807|/api/media/file/padel-social-img-2-1280x2078.jpg|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/muomen/social-media-design/cover.webp": {
+    "sig": "2026-08-02T15:55:29.577Z|2269174|/api/media/file/social-media-img-2-1280x2379.jpg|80|v1",
+    "width": 960,
+    "height": 720
+  },
+  "assets/projects/muomen/social-media-design/img-01.webp": {
+    "sig": "2026-08-02T15:55:29.577Z|2269174|/api/media/file/social-media-img-2-1280x2379.jpg|80|v1",
+    "width": 1280,
+    "height": 2379
+  },
+  "assets/projects/muomen/social-media-design/og.jpg": {
+    "sig": "2026-08-02T15:55:29.577Z|2269174|/api/media/file/social-media-img-2-1280x2379.jpg|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/cover.webp": {
+    "sig": "2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2-1280x896.jpg|80|v1",
+    "width": 960,
+    "height": 672
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/img-01.webp": {
+    "sig": "2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2-1280x896.jpg|80|v1",
+    "width": 1280,
+    "height": 896
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/img-02.webp": {
+    "sig": "2026-08-02T15:55:38.325Z|263129|/api/media/file/tripwhole-img-3-1280x1437.png|80|v1|dup:2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2.jpg",
+    "width": 1280,
+    "height": 1437
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/img-03.webp": {
+    "sig": "2026-08-02T15:55:37.874Z|25572518|/api/media/file/tripwhole-img-4-1280x2899.png|80|v1|dup:2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2.jpg",
+    "width": 1280,
+    "height": 2899
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/img-04.webp": {
+    "sig": "2026-08-02T15:55:36.716Z|6929880|/api/media/file/tripwhole-img-5-1280x690.png|80|v1|dup:2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2.jpg",
+    "width": 1280,
+    "height": 690
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/img-05.webp": {
+    "sig": "2026-08-02T15:55:36.269Z|12500356|/api/media/file/tripwhole-img-6-1280x1003.png|80|v1|dup:2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2.jpg",
+    "width": 1280,
+    "height": 1003
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/img-06.webp": {
+    "sig": "2026-08-02T15:55:35.726Z|6212108|/api/media/file/tripwhole-img-7-1280x853.jpg|80|v1|dup:2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2.jpg",
+    "width": 1280,
+    "height": 853
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/img-07.webp": {
+    "sig": "2026-08-02T15:55:35.221Z|4716151|/api/media/file/tripwhole-img-8-1280x1081.png|80|v1|dup:2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2.jpg",
+    "width": 1280,
+    "height": 1081
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/img-08.webp": {
+    "sig": "2026-08-02T15:55:34.625Z|12931027|/api/media/file/tripwhole-img-9-1280x1159.png|80|v1|dup:2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2.jpg",
+    "width": 1280,
+    "height": 1159
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/img-09.webp": {
+    "sig": "2026-08-02T15:55:33.931Z|16110902|/api/media/file/tripwhole-img-10-1280x1146.png|80|v1|dup:2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2.jpg",
+    "width": 1280,
+    "height": 1146
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/img-10.webp": {
+    "sig": "2026-08-02T15:55:33.167Z|6116657|/api/media/file/tripwhole-img-11-1280x3042.png|80|v1|dup:2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2.jpg",
+    "width": 1280,
+    "height": 3042
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/img-11.webp": {
+    "sig": "2026-08-02T15:55:32.182Z|1776331|/api/media/file/tripwhole-img-12-1280x884.png|80|v1|dup:2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2.jpg",
+    "width": 1280,
+    "height": 884
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/img-12.webp": {
+    "sig": "2026-08-02T15:55:31.643Z|45933|/api/media/file/tripwhole-img-13-1280x308.png|80|v1|dup:2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2.jpg",
+    "width": 1280,
+    "height": 308
+  },
+  "assets/projects/muomen/tripwhole-travel-services-website-design/og.jpg": {
+    "sig": "2026-08-02T15:55:38.701Z|4439240|/api/media/file/tripwhole-img-2-1280x896.jpg|80|v1",
+    "width": 1200,
+    "height": 630
+  },
+  "assets/projects/muomen/waredly-e-commerce-project/cover.webp": {
+    "sig": "2026-08-02T15:55:29.250Z|2658696|/api/media/file/waredly-img-2-1280x5740.jpg|80|v1",
+    "width": 960,
+    "height": 720
+  },
+  "assets/projects/muomen/waredly-e-commerce-project/img-01.webp": {
+    "sig": "2026-08-02T15:55:29.250Z|2658696|/api/media/file/waredly-img-2-1280x5740.jpg|80|v1",
+    "width": 1280,
+    "height": 5740
+  },
+  "assets/projects/muomen/waredly-e-commerce-project/og.jpg": {
+    "sig": "2026-08-02T15:55:29.250Z|2658696|/api/media/file/waredly-img-2-1280x5740.jpg|80|v1",
+    "width": 1200,
+    "height": 630
+  }
+}

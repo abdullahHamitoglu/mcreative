@@ -1,0 +1,50 @@
+# مزامنة المشاريع من muomen.design وabdullahhammad.com (قراءة فقط).
+# ⚠ جاهز وغير مفعّل: الملف داخل المجلد المحلي فقط ولم يُرفع إلى GitHub.
+# عند رفع المجلد site/ كجذر مستودع يعمل هذا الـ workflow تلقائياً (يومياً + يدوياً).
+# إذا كان site/ مجلداً فرعياً في مستودع أكبر، انقل الملف إلى .github/workflows/ في الجذر
+# وأضف working-directory: site لخطوة المزامنة.
+name: sync-projects
+
+on:
+  schedule:
+    - cron: '17 3 * * *'   # يومياً 03:17 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write          # لدفع التغييرات الناتجة عن المزامنة فقط
+
+concurrency:
+  group: sync-projects
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install ffmpeg (WebP conversion)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libwebp
+
+      - name: Sync projects (read-only GET against the sources)
+        run: node scripts/sync-projects.mjs
+
+      - name: Commit changes (only if something changed)
+        run: |
+          git config user.name  "mcreative-sync[bot]"
+          git config user.email "mcreative-sync@users.noreply.github.com"
+          git add data projects assets/projects index.html
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "chore: sync projects from sources"
+            git push
+          fi
