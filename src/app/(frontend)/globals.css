@@ -1,0 +1,9 @@
+/*
+ * site.css is the approved design (design.md), carried over from the static build unchanged.
+ * Tailwind stays available with the `tw:` prefix and without its reset, so it cannot alter that design.
+ */
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme) prefix(tw);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(tw);
+@import './site.css';
+@import './additions.css';

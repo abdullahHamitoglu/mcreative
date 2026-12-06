@@ -1,0 +1,44 @@
+/* What the Next.js site needs on top of the approved design: languages, switcher, secondary pages. */
+
+/* ============ Languages (the design itself is Arabic / RTL) ============ */
+html[lang='en']{--font-ar:var(--font-en)}
+html[lang='tr']{--font-en:var(--font-tr),system-ui,sans-serif;--font-ar:var(--font-en)}
+html[dir='ltr'] body{line-height:1.7}
+html[dir='ltr'] select.input{background-position:right 16px center}
+/* Latin headlines run wider than Arabic at the same size */
+@media (min-width:1025px){html[dir='ltr']{--fs-h1:76px;--fs-h2:50px;--fs-sub:24px}}
+@media (max-width:640px){html[dir='ltr']{--fs-h1:42px;--fs-h2:31px}}
+
+/* ============ Language switcher (same glass as .icon-btn) ============ */
+.lang{position:relative}
+.lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding-inline:14px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:var(--mc-white);font-family:var(--font-en);font-size:14px;font-weight:500;line-height:1;
+  transition:background-color .3s var(--ease)}
+.lang-btn:hover{background:rgba(255,255,255,.14)}
+.lang-btn svg{transition:transform .3s var(--ease)}
+.lang-btn[aria-expanded='true'] svg{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:136px;padding:8px;border-radius:16px;background:var(--mc-ink);border:1px solid var(--mc-line-dark);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.lang-menu[hidden]{display:none}
+.lang-menu a{display:flex;align-items:center;min-height:44px;padding-inline:12px;border-radius:10px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.8)}
+.lang-menu a:hover{background:rgba(255,255,255,.08);color:var(--mc-white)}
+
+/* ============ Footer links (only when filled in Site Settings) ============ */
+.footer-social{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;font-size:15px}
+.footer-social a{display:inline-flex;align-items:center;min-height:44px;color:rgba(243,248,255,.8)}
+.footer-social a:hover{color:var(--mc-white)}
+
+/* ============ Secondary pages (services, offers, markets, about, 404) ============ */
+.sec.light .sec-head h2{color:var(--mc-text)}
+.sec.light .sec-head .sub{color:var(--mc-text-2)}
+.sec.dark .sec-head h2{color:var(--mc-white-blue)}
+.sec.dark .sec-head .sub{color:rgba(243,248,255,.9)}
+.card-title{font-size:var(--fs-h3);line-height:1.4;color:var(--mc-text)}
+.card-light .badge,.card-light .step-num{align-self:flex-start}
+.card-light .step-num{color:var(--mc-blue-d)}
+.card-note{display:flex;align-items:flex-start;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--mc-line-light);font-size:15px;line-height:1.6;color:var(--mc-text)}
+.card-dark .eyebrow{align-self:flex-start}
+@media (min-width:641px){.cards.c2{grid-template-columns:repeat(2,1fr)}}
+.founder{display:flex;align-items:center;gap:16px}
+.founder img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+.founder-role{color:var(--mc-blue-d)!important;font-weight:500}
+.not-found{display:flex;align-items:center;min-height:100vh}
