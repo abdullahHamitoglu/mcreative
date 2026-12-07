@@ -31,6 +31,8 @@ test('splitTitle and metaDescription', () => {
   assert.deepEqual(splitTitle('A | B'), { main: 'A', sub: 'B' })
   assert.deepEqual(splitTitle('A'), { main: 'A' })
   assert.ok(metaDescription('word '.repeat(80)).length <= 156)
+  assert.equal(metaDescription(`${'كلمة '.repeat(22)}نهاية. ${'زيادة '.repeat(20)}`, 120).endsWith('.…'), false)
+  assert.ok(metaDescription(`${'كلمة '.repeat(22)}نهاية. ${'زيادة '.repeat(20)}`, 120).endsWith('نهاية…'))
 })
 
 test('contact accepts an email or a phone number only', () => {

@@ -18,7 +18,7 @@ export const en: Dictionary = {
     namePlaceholder: 'Your full name',
     contact: 'How to reach you (email or WhatsApp)',
     contactPlaceholder: 'name@company.com or WhatsApp with country code',
-    topic: 'Partnership topic',
+    topic: 'Topic',
     topicIdea: 'Build a digital product or technical partnership',
     topicAi: 'AI solutions and automation',
     topicVibe: 'Launch a Vibe Coding project ({price})',

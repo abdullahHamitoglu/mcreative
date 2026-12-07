@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import { ArticleMarkdown } from '../components/site/ArticleMarkdown'
 import { SITE_CONTENT } from '../content/site'
+import { ar as arDict } from '../i18n/dictionaries/ar'
 import { completeLocales, linkTarget, markdownHeadings, prepareBlocks, publishedWhere, resolveButtons, readingMinutes, readingTimeLabel, resolveCta, visibleWhere } from './articles'
 import { parseInquiry, parseSource } from './inquiry'
 import type { Article } from '../payload-types'
@@ -23,9 +24,9 @@ test('reading time: words ÷ 200 rounded up, at least one minute', () => {
 })
 
 test('reading time label follows the plural rules of the language', () => {
-  const ar = { one: 'دقيقة قراءة', two: 'دقيقتان قراءة', few: '{minutes} دقائق قراءة', other: '{minutes} دقيقة قراءة' }
+  const ar = arDict.articles.readingTime
   assert.equal(readingTimeLabel(ar, 1, 'ar'), 'دقيقة قراءة')
-  assert.equal(readingTimeLabel(ar, 2, 'ar'), 'دقيقتان قراءة')
+  assert.equal(readingTimeLabel(ar, 2, 'ar'), 'دقيقتان للقراءة')
   assert.equal(readingTimeLabel(ar, 5, 'ar'), '5 دقائق قراءة')
   assert.equal(readingTimeLabel(ar, 12, 'ar'), '12 دقيقة قراءة')
   assert.equal(readingTimeLabel({ other: '{minutes} dk okuma süresi' }, 4, 'tr'), '4 dk okuma süresi')

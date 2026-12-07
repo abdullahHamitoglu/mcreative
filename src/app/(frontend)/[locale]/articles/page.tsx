@@ -83,7 +83,7 @@ export default async function ArticlesPage({ params, searchParams }: Props) {
             <h1 className="on-dark page-title">{dict.title}</h1>
             <p className="sub">{dict.subtitle}</p>
             {categories.length > 0 && (
-              <nav className="filter" aria-label={dict.filterLabel}>
+              <nav className="filter art-filter" aria-label={dict.filterLabel}>
                 {[undefined, ...categories].map((key) => (
                   <Link key={key ?? 'all'} className="chip" href={href({ category: key })} aria-current={key === category ? 'true' : undefined}>
                     {key ? dict.categories[key] : dict.all}

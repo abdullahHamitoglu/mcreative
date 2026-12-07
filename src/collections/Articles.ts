@@ -212,7 +212,7 @@ export const Articles: CollectionConfig = {
       label: 'الملخص',
       admin: { description: 'جملة أو جملتان. يظهر في البطاقة وأعلى المقال، وهو وصف SEO الافتراضي' },
     },
-    { name: 'coverImage', type: 'upload', relationTo: 'media', required: true, label: 'صورة الغلاف', admin: { description: 'تظهر بنسبة 16:10 في البطاقة. يمكن استخدام صورة المنشور نفسها' } },
+    { name: 'coverImage', type: 'upload', relationTo: 'media', required: true, label: 'صورة الغلاف', admin: { description: 'المقاس المعتمد 1600×1000 (نسبة 16:10) في البطاقة وصفحة المقال. ضع العنصر الرئيسي في المنتصف بدون نص داخل الصورة.' } },
     {
       name: 'readingTime',
       type: 'number',

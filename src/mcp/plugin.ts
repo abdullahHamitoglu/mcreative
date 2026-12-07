@@ -61,6 +61,7 @@ export const mcp = mcpPlugin({
         'slug: Latin lowercase letters, digits and hyphens (e.g. logo-mistakes), the same in every language. ' +
         'Write Arabic first (locale ar), then update the same article with locale "en" and then "tr", each language with ALL of its text fields and its whole content; an article shows in a language only when title, excerpt and content exist in it. ' +
         'content is an array of blocks, each with "blockType": text{body}, steps{heading?,items[{title,body?,image?}]}, callout{tone: tip|warning|note,title?,body}, compare{wrongTitle?,wrong,wrongImage?,rightTitle?,right,rightImage?}, image{image,caption?}, cta{heading?,text?,primary{action: contact|whatsapp|link,label?,url?},secondary?}. ' +
+        'Use at most one inline cta block per article, and never place it as the last block (every article already ends with the closing "we can help" section). ' +
         'Markdown (## headings, **bold**, lists, [links](https://…), `code`, > quotes; no HTML) is allowed only in the fields named body, wrong and right. ' +
         'coverImage is a media id (see uploadMedia). social.campaignCode links the article to its social media post. readingTime is computed; leave it empty.',
     ),

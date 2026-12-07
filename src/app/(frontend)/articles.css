@@ -23,7 +23,7 @@ a.chip[aria-current="true"]{background:var(--mc-white);color:var(--mc-ink);borde
 .art-sec{padding-top:48px}
 .page-head + .art-sec{padding-top:48px}
 .art-cover{margin:0;width:100%}
-.art-cover img{width:100%;height:auto;max-height:640px;object-fit:cover;border-radius:24px;border:1px solid var(--mc-line-light);box-shadow:0 20px 50px -30px rgba(6,12,28,.25)}
+.art-cover img{width:100%;aspect-ratio:16/10;height:auto;max-height:none;object-fit:cover;border-radius:24px;border:1px solid var(--mc-line-light);box-shadow:0 20px 50px -30px rgba(6,12,28,.25)}
 .art-layout{display:block}
 .art-main{min-width:0}
 .art-body{max-width:68ch;margin-inline:auto;color:var(--mc-text);font-size:17px;line-height:1.9}
@@ -67,7 +67,7 @@ li.art-step+li.art-step{margin-top:0}
 
 /* callout: side border, tone by colour of the identity (no red) */
 .art-callout{display:flex;gap:16px;padding:20px 24px;border-radius:16px;border-inline-start:4px solid var(--tone);background:var(--tone-bg);--tone:var(--mc-blue-d);--tone-bg:rgba(13,82,191,.07)}
-.art-callout--warning{--tone:var(--mc-lime-d);--tone-bg:rgba(158,174,58,.14)}
+.art-callout--warning{--tone:var(--mc-lime-d);--tone-bg:rgba(195,216,48,.10)}
 .art-callout--note{--tone:#666;--tone-bg:rgba(6,12,28,.05)}
 .art-callout-icon{flex:none;margin-top:4px;color:var(--tone)}
 .art-callout--warning .art-callout-icon{color:#6b7722}
@@ -76,13 +76,13 @@ li.art-step+li.art-step{margin-top:0}
 .art-callout-title{font-size:17px;color:var(--mc-text)}
 
 /* right / wrong: two cards, stacked on mobile */
-.art-compare{display:grid;grid-template-columns:1fr;gap:16px}
+.art-compare{display:grid;grid-template-columns:1fr;gap:24px}
 @media (min-width:768px){.art-compare{grid-template-columns:1fr 1fr}}
 .art-cmp{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:20px;background:var(--mc-white);border:1px solid var(--mc-line-light);box-shadow:0 20px 50px -34px rgba(6,12,28,.25)}
 .art-cmp h3{display:flex;align-items:center;gap:10px;margin:0;font-size:19px;color:var(--mc-text)}
 .art-cmp>*{margin:0}
 .art-cmp ul,.art-cmp ol{padding-inline-start:22px;list-style:revert}
-.art-cmp img{display:block;width:auto;max-width:100%;max-height:320px;height:auto;margin-inline:auto;border-radius:12px;border:1px solid var(--mc-line-light)}
+.art-cmp img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;max-height:none;height:auto;background:var(--mc-bg-light);border-radius:12px;border:1px solid var(--mc-line-light)}
 .art-cmp-mark{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;flex:none}
 .art-cmp--wrong .art-cmp-mark{background:rgba(6,12,28,.08);color:#555}
 .art-cmp--right .art-cmp-mark{background:var(--mc-blue-d);color:var(--mc-white)}
@@ -106,33 +106,41 @@ li.art-step+li.art-step{margin-top:0}
 .art-toc--side{display:none}
 .art-toc-title{padding-top:16px;font-weight:700;color:var(--mc-text)}
 @media (min-width:1180px){
-  .art-layout.has-toc{display:grid;grid-template-columns:260px minmax(0,68ch);justify-content:center;gap:56px;align-items:start}
+  .art-layout.has-toc{display:grid;grid-template-columns:260px minmax(0,1fr);justify-content:stretch;gap:56px;align-items:start}
   .art-layout.has-toc .art-body{margin-inline:0}
   .art-toc--mobile{display:none}
   .art-toc--side{display:block;position:sticky;top:calc(var(--header-h) + 24px);margin:0;max-width:none}
 }
 
 /* "we can help" */
-.art-cta{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:24px;color:var(--mc-white);background:var(--mc-bg-blue)}
+.art-cta{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:24px;color:var(--mc-text);background:var(--mc-white);border:1px solid var(--mc-line-light);border-inline-start:4px solid var(--mc-blue-d);box-shadow:0 20px 50px -30px rgba(6,12,28,.25)}
 .art-cta>*{margin:0}
-.art-cta-title{font-size:24px;line-height:1.3;color:var(--mc-white)}
-.art-cta p{color:var(--mc-white-blue)}
+.art-cta-title{font-size:24px;line-height:1.3;color:var(--mc-text)}
+.art-cta p{color:var(--mc-text-2)}
 .art-cta .btn-row{padding-top:8px}
+.art-cta .btn-outline{background:transparent;border-color:var(--mc-blue-d);color:var(--mc-blue-d)}
+.art-cta .btn-outline:hover{background:rgba(13,82,191,.07)}
 .art-help h2{max-width:20ch}
 .art-help .sub{color:var(--mc-white-blue);max-width:60ch}
 .art-related-cards{display:flex;flex-wrap:wrap;gap:16px;padding-top:24px;width:100%}
 .art-related{display:flex;flex-direction:column;gap:4px;min-width:min(100%,260px);padding:16px 24px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:var(--mc-white);transition:background-color .3s var(--ease)}
 .art-related:hover{background:rgba(255,255,255,.2)}
-.art-related-label{font-size:13px;color:rgba(243,248,255,.85)}
+.art-related-label{font-size:14px;color:rgba(243,248,255,.95)}
 .art-related strong{font-size:19px;line-height:1.4}
-.art-related-more{font-size:15px;color:var(--mc-lime-l)}
+.art-related-more{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:700;color:var(--mc-white)}
 
 /* the form under the article is on dark: undo the light-section colours of #contact (site.css) */
 #contact.art-form h2{color:var(--mc-white-blue)}
 #contact.art-form .sub{color:rgba(243,248,255,.9)}
 .art-more-title{color:var(--mc-text)}
 
-/* ---- Header: the sixth link (Articles) needs room. Checked in ar / en / tr from 1025 to 1440px.
-   Below 1200px it is left out of the header menu (the footer has it); 1181–1295px uses the compact spacing. ---- */
-@media (min-width:1025px) and (max-width:1199px){.nav a.nav-wide{display:none}}
-@media (min-width:1181px) and (max-width:1295px){.nav{gap:20px}.nav a{font-size:14px}}
+/* ---- Mobile polish (<=640px) ---- */
+@media (max-width:640px){
+  .art-head h1{font-size:36px;line-height:1.25}
+  .art-step{padding-inline-start:48px}
+  .art-step::before{width:36px;height:36px;font-size:16px}
+  .art-step::after{inset-inline-start:17px;top:36px}
+  .art-related{flex:1 1 100%}
+  .art-filter{max-width:100%;padding-inline-end:24px;-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 24px),transparent)}
+  html[dir='ltr'] .art-filter{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}
+}

@@ -18,7 +18,7 @@ export const tr: Dictionary = {
     namePlaceholder: 'Adınız ve soyadınız',
     contact: 'İletişim (e-posta veya WhatsApp)',
     contactPlaceholder: 'ad@sirket.com veya ülke koduyla WhatsApp',
-    topic: 'Ortaklık konusu',
+    topic: 'Konu',
     topicIdea: 'Dijital ürün geliştirme veya teknik ortaklık',
     topicAi: 'Yapay zekâ çözümleri ve otomasyon',
     topicVibe: 'Vibe Coding projesini yayına alma ({price})',

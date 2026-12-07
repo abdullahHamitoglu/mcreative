@@ -178,7 +178,7 @@ export default async function ArticlePage({ params, searchParams }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(crumbsLd) }} />
 
-      <section className="sec dark page-head">
+      <section className="sec dark page-head art-head">
         <div className="container">
           <div className="copy tight">
             <Link className="crumb" href={`/${locale}/articles`}>

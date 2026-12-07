@@ -90,7 +90,7 @@ export function Header({
         first.focus()
       }
     }
-    const desktop = window.matchMedia('(min-width:1025px)')
+    const desktop = window.matchMedia('(min-width:1200px)')
     const onDesktop = () => desktop.matches && close(false)
 
     document.addEventListener('keydown', onKeydown)
@@ -119,7 +119,7 @@ export function Header({
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`${latin(l.label)}${isActive ? ' active' : ''}${l.wide ? ' nav-wide' : ''}`.trim() || undefined}
+                  className={`${latin(l.label)}${isActive ? ' active' : ''}`.trim() || undefined}
                   aria-current={l.current ? 'page' : isActive ? 'true' : undefined}
                 >
                   {l.label}

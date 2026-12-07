@@ -34,5 +34,6 @@ export function metaDescription(text: string, max = 155): string {
   if (clean.length <= max) return clean
   const cut = clean.slice(0, max)
   const space = cut.lastIndexOf(' ')
-  return `${cut.slice(0, space > 80 ? space : max)}…`
+  const trimmed = cut.slice(0, space > 80 ? space : max).replace(/[.،,;؛:!؟…\s]+$/u, '')
+  return `${trimmed}…`
 }

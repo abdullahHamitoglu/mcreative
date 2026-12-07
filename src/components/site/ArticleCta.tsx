@@ -32,14 +32,16 @@ function ButtonLink({ button, className }: { button: CtaButton; className: strin
   )
 }
 
-/** The buttons of a call to action: the first is lime, the second a ghost button on the blue. */
-export function CtaButtons({ data, locale, dict, whatsapp, articleTitle }: Props) {
+/** The buttons of a call to action: lime + ghost on dark/blue, primary + blue outline on light. */
+export function CtaButtons({ data, locale, dict, whatsapp, articleTitle, variant = 'dark' }: Props & { variant?: 'dark' | 'light' }) {
   const opts = { locale, whatsapp, message: dict.whatsappMessage.replace('{title}', articleTitle) }
   const { primary, secondary } = resolveButtons(data, opts, { help: dict.ctaPrimary, whatsapp: dict.ctaWhatsapp })
+  const primaryClass = variant === 'light' ? 'btn btn-primary' : 'btn btn-lime'
+  const secondaryClass = variant === 'light' ? 'btn btn-outline' : 'btn btn-ghost'
   return (
     <div className="btn-row">
-      <ButtonLink button={primary} className="btn btn-lime" />
-      {secondary && <ButtonLink button={secondary} className="btn btn-ghost" />}
+      <ButtonLink button={primary} className={primaryClass} />
+      {secondary && <ButtonLink button={secondary} className={secondaryClass} />}
     </div>
   )
 }
@@ -51,7 +53,7 @@ export function InlineCta(props: Props) {
     <aside className="art-cta reveal" aria-label={data?.heading?.trim() || dict.ctaHeading}>
       <h2 className="art-cta-title">{data?.heading?.trim() || dict.ctaHeading}</h2>
       <p>{data?.text?.trim() || dict.ctaText}</p>
-      <CtaButtons {...props} />
+      <CtaButtons {...props} variant="light" />
     </aside>
   )
 }

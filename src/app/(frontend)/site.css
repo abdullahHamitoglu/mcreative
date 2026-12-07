@@ -95,7 +95,7 @@ h3{font-size:var(--fs-h3);line-height:1.4;font-weight:700}
 /* ============ Header ============ */
 .site-header{position:fixed;inset-inline:0;top:0;z-index:50;border-bottom:1px solid transparent;
   transition:background-color .4s var(--ease),backdrop-filter .4s var(--ease),border-color .4s var(--ease)}
-.site-header.scrolled{background:rgba(6,12,28,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom-color:var(--mc-line-dark)}
+.site-header.scrolled{background:rgba(6,12,28,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--mc-line-dark)}
 .header-in{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand-logo{display:block;height:30px;width:auto;transition:height .3s var(--ease)}
 .site-header.scrolled .brand-logo{height:26px}
@@ -106,13 +106,13 @@ h3{font-size:var(--fs-h3);line-height:1.4;font-weight:700}
 .nav a:hover,.nav a.active{color:var(--mc-white)}
 .nav a:hover::after,.nav a.active::after{width:100%}
 .nav a{white-space:nowrap}
-@media (min-width:1025px) and (max-width:1180px){.nav{gap:20px}.nav a{font-size:14px}}
+@media (min-width:1200px) and (max-width:1295px){.nav{gap:20px}.nav a{font-size:14px}}
 .header-actions{display:flex;align-items:center;gap:16px}
 .header-actions .btn{display:none}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:var(--mc-white);cursor:pointer}
 .icon-btn svg{width:20px;height:20px}
 @media (min-width:641px){.header-actions .btn{display:inline-flex}}
-@media (min-width:1025px){.nav{display:flex}.icon-btn.menu-open{display:none}}
+@media (min-width:1200px){.nav{display:flex}.icon-btn.menu-open{display:none}}
 
 /* Mobile drawer */
 .drawer{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;justify-content:space-between;gap:24px;padding:24px;overflow-y:auto;background:rgba(6,12,28,.96);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
