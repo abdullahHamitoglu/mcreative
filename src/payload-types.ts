@@ -74,6 +74,7 @@ export interface Config {
     offers: Offer;
     markets: Market;
     projects: Project;
+    articles: Article;
     inquiries: Inquiry;
     'payload-mcp-api-keys': PayloadMcpApiKey;
     'payload-kv': PayloadKv;
@@ -89,6 +90,7 @@ export interface Config {
     offers: OffersSelect<false> | OffersSelect<true>;
     markets: MarketsSelect<false> | MarketsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    articles: ArticlesSelect<false> | ArticlesSelect<true>;
     inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
     'payload-mcp-api-keys': PayloadMcpApiKeysSelect<false> | PayloadMcpApiKeysSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -388,6 +390,252 @@ export interface Project {
   createdAt: string;
 }
 /**
+ * مقالات تعليمية ترافق منشورات السوشيال ميديا — كل مقال بالعربي والإنجليزي والتركي، ويظهر بكل لغة فقط إذا اكتملت
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles".
+ */
+export interface Article {
+  id: string;
+  title: string;
+  /**
+   * نفس الرابط بكل اللغات. أحرف لاتينية صغيرة وشرطات فقط، مثال: logo-mistakes
+   */
+  slug: string;
+  /**
+   * المسودة لا تظهر للزوار. انشر فقط عندما تكتمل اللغات الثلاث
+   */
+  status?: ('draft' | 'published') | null;
+  /**
+   * يُملأ عند أول نشر. تاريخ بالمستقبل = مقال مجدول لا يظهر قبل وقته
+   */
+  publishedAt?: string | null;
+  category: 'branding' | 'social-media' | 'web' | 'marketing' | 'ai';
+  /**
+   * جملة أو جملتان. يظهر في البطاقة وأعلى المقال، وهو وصف SEO الافتراضي
+   */
+  excerpt: string;
+  /**
+   * تظهر بنسبة 16:10 في البطاقة. يمكن استخدام صورة المنشور نفسها
+   */
+  coverImage: string | Media;
+  /**
+   * يُحسب تلقائياً من المحتوى. اكتب رقماً فقط لتغييره يدوياً
+   */
+  readingTime?: number | null;
+  /**
+   * بلوكات المقال بالترتيب. المحتوى يُكتب لكل لغة على حدة
+   */
+  content: (
+    | ArticleTextBlock
+    | ArticleStepsBlock
+    | ArticleCalloutBlock
+    | ArticleCompareBlock
+    | ArticleImageBlock
+    | ArticleCtaBlock
+  )[];
+  /**
+   * تظهر بعد المحتوى. حتى لو تركتها فارغة تظهر بالنصوص الافتراضية
+   */
+  endCta?: {
+    enabled?: boolean | null;
+    /**
+     * فارغ = النص الافتراضي «نقدر نساعدك»
+     */
+    heading?: string | null;
+    text?: string | null;
+    primary?: {
+      /**
+       * contact ينقل لنموذج التواصل أسفل المقال ويختار «مساعدة بعد مقال»
+       */
+      action?: ('contact' | 'whatsapp' | 'link') | null;
+      /**
+       * فارغ = النص الافتراضي
+       */
+      label?: string | null;
+      /**
+       * مسار داخلي يبدأ بـ / مثل /services (تضاف له بادئة اللغة) أو رابط https://
+       */
+      url?: string | null;
+    };
+    secondary?: {
+      /**
+       * يظهر الزر فقط إذا كتبت نصه (label)
+       */
+      action?: ('contact' | 'whatsapp' | 'link') | null;
+      /**
+       * فارغ = لا يظهر الزر
+       */
+      label?: string | null;
+      /**
+       * مسار داخلي يبدأ بـ / مثل /services (تضاف له بادئة اللغة) أو رابط https://
+       */
+      url?: string | null;
+    };
+  };
+  relatedService?: (string | null) | Service;
+  relatedOffer?: (string | null) | Offer;
+  social?: {
+    /**
+     * يربط المقال بالمنشور، مثال: MC-2026-12-logo-mistakes
+     */
+    campaignCode?: string | null;
+    posts?:
+      | {
+          platform: 'instagram' | 'linkedin' | 'facebook' | 'x' | 'tiktok' | 'other';
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  seo?: {
+    /**
+     * فارغ = عنوان المقال
+     */
+    metaTitle?: string | null;
+    /**
+     * فارغ = الملخص. الأفضل أقل من 160 حرفاً، وإلا يقصّه محرك البحث
+     */
+    metaDescription?: string | null;
+    /**
+     * فارغ = صورة الغلاف
+     */
+    ogImage?: (string | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticleTextBlock".
+ */
+export interface ArticleTextBlock {
+  /**
+   * Markdown مختصر: ## عنوان، ### عنوان فرعي، **عريض**، *مائل*، قوائم، [رابط](https://…)، `كود`، > اقتباس. بدون HTML
+   */
+  body: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'text';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticleStepsBlock".
+ */
+export interface ArticleStepsBlock {
+  /**
+   * يظهر كعنوان h2 ويدخل جدول المحتويات
+   */
+  heading?: string | null;
+  items: {
+    title: string;
+    /**
+     * Markdown مختصر: ## عنوان، ### عنوان فرعي، **عريض**، *مائل*، قوائم، [رابط](https://…)، `كود`، > اقتباس. بدون HTML
+     */
+    body?: string | null;
+    image?: (string | null) | Media;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'steps';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticleCalloutBlock".
+ */
+export interface ArticleCalloutBlock {
+  tone: 'tip' | 'warning' | 'note';
+  title?: string | null;
+  /**
+   * Markdown مختصر: ## عنوان، ### عنوان فرعي، **عريض**، *مائل*، قوائم، [رابط](https://…)، `كود`، > اقتباس. بدون HTML
+   */
+  body: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'callout';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticleCompareBlock".
+ */
+export interface ArticleCompareBlock {
+  /**
+   * فارغ = «الغلط»
+   */
+  wrongTitle?: string | null;
+  /**
+   * Markdown مختصر: ## عنوان، ### عنوان فرعي، **عريض**، *مائل*، قوائم، [رابط](https://…)، `كود`، > اقتباس. بدون HTML
+   */
+  wrong: string;
+  wrongImage?: (string | null) | Media;
+  /**
+   * فارغ = «الصح»
+   */
+  rightTitle?: string | null;
+  /**
+   * Markdown مختصر: ## عنوان، ### عنوان فرعي، **عريض**، *مائل*، قوائم، [رابط](https://…)، `كود`، > اقتباس. بدون HTML
+   */
+  right: string;
+  rightImage?: (string | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'compare';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticleImageBlock".
+ */
+export interface ArticleImageBlock {
+  image: string | Media;
+  caption?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'image';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticleCtaBlock".
+ */
+export interface ArticleCtaBlock {
+  /**
+   * فارغ = النص الافتراضي «نقدر نساعدك»
+   */
+  heading?: string | null;
+  text?: string | null;
+  primary?: {
+    /**
+     * contact ينقل لنموذج التواصل أسفل المقال ويختار «مساعدة بعد مقال»
+     */
+    action?: ('contact' | 'whatsapp' | 'link') | null;
+    /**
+     * فارغ = النص الافتراضي
+     */
+    label?: string | null;
+    /**
+     * مسار داخلي يبدأ بـ / مثل /services (تضاف له بادئة اللغة) أو رابط https://
+     */
+    url?: string | null;
+  };
+  secondary?: {
+    /**
+     * يظهر الزر فقط إذا كتبت نصه (label)
+     */
+    action?: ('contact' | 'whatsapp' | 'link') | null;
+    /**
+     * فارغ = لا يظهر الزر
+     */
+    label?: string | null;
+    /**
+     * مسار داخلي يبدأ بـ / مثل /services (تضاف له بادئة اللغة) أو رابط https://
+     */
+    url?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cta';
+}
+/**
  * طلبات نموذج التواصل
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -397,8 +645,12 @@ export interface Inquiry {
   id: string;
   name: string;
   contact: string;
-  topic: 'idea' | 'ai' | 'vibe';
+  topic: 'idea' | 'ai' | 'vibe' | 'help';
   brief?: string | null;
+  /**
+   * الصفحة التي أُرسل منها الطلب، مثال: article:logo-mistakes
+   */
+  source?: string | null;
   visitorLocale?: string | null;
   status?: ('new' | 'contacted' | 'closed') | null;
   updatedAt: string;
@@ -439,6 +691,24 @@ export interface PayloadMcpApiKey {
     update?: boolean | null;
     /**
      * Allow clients to delete projects.
+     */
+    delete?: boolean | null;
+  };
+  articles?: {
+    /**
+     * Allow clients to find articles.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create articles.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update articles.
+     */
+    update?: boolean | null;
+    /**
+     * Allow clients to delete articles.
      */
     delete?: boolean | null;
   };
@@ -625,6 +895,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'projects';
         value: string | Project;
+      } | null)
+    | ({
+        relationTo: 'articles';
+        value: string | Article;
       } | null)
     | ({
         relationTo: 'inquiries';
@@ -842,6 +1116,159 @@ export interface ProjectsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles_select".
+ */
+export interface ArticlesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  status?: T;
+  publishedAt?: T;
+  category?: T;
+  excerpt?: T;
+  coverImage?: T;
+  readingTime?: T;
+  content?:
+    | T
+    | {
+        text?: T | ArticleTextBlockSelect<T>;
+        steps?: T | ArticleStepsBlockSelect<T>;
+        callout?: T | ArticleCalloutBlockSelect<T>;
+        compare?: T | ArticleCompareBlockSelect<T>;
+        image?: T | ArticleImageBlockSelect<T>;
+        cta?: T | ArticleCtaBlockSelect<T>;
+      };
+  endCta?:
+    | T
+    | {
+        enabled?: T;
+        heading?: T;
+        text?: T;
+        primary?:
+          | T
+          | {
+              action?: T;
+              label?: T;
+              url?: T;
+            };
+        secondary?:
+          | T
+          | {
+              action?: T;
+              label?: T;
+              url?: T;
+            };
+      };
+  relatedService?: T;
+  relatedOffer?: T;
+  social?:
+    | T
+    | {
+        campaignCode?: T;
+        posts?:
+          | T
+          | {
+              platform?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+        ogImage?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticleTextBlock_select".
+ */
+export interface ArticleTextBlockSelect<T extends boolean = true> {
+  body?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticleStepsBlock_select".
+ */
+export interface ArticleStepsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        image?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticleCalloutBlock_select".
+ */
+export interface ArticleCalloutBlockSelect<T extends boolean = true> {
+  tone?: T;
+  title?: T;
+  body?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticleCompareBlock_select".
+ */
+export interface ArticleCompareBlockSelect<T extends boolean = true> {
+  wrongTitle?: T;
+  wrong?: T;
+  wrongImage?: T;
+  rightTitle?: T;
+  right?: T;
+  rightImage?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticleImageBlock_select".
+ */
+export interface ArticleImageBlockSelect<T extends boolean = true> {
+  image?: T;
+  caption?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ArticleCtaBlock_select".
+ */
+export interface ArticleCtaBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  primary?:
+    | T
+    | {
+        action?: T;
+        label?: T;
+        url?: T;
+      };
+  secondary?:
+    | T
+    | {
+        action?: T;
+        label?: T;
+        url?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "inquiries_select".
  */
 export interface InquiriesSelect<T extends boolean = true> {
@@ -849,6 +1276,7 @@ export interface InquiriesSelect<T extends boolean = true> {
   contact?: T;
   topic?: T;
   brief?: T;
+  source?: T;
   visitorLocale?: T;
   status?: T;
   updatedAt?: T;
@@ -863,6 +1291,14 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
   label?: T;
   description?: T;
   projects?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
+        delete?: T;
+      };
+  articles?:
     | T
     | {
         find?: T;

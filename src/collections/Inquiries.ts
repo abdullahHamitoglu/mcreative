@@ -29,9 +29,11 @@ export const Inquiries: CollectionConfig = {
         { label: 'منتج رقمي أو شراكة تقنية', value: 'idea' },
         { label: 'ذكاء اصطناعي', value: 'ai' },
         { label: 'Vibe Coding', value: 'vibe' },
+        { label: 'مساعدة بعد مقال', value: 'help' },
       ],
     },
     { name: 'brief', type: 'textarea', label: 'نبذة عن المشروع', admin: { readOnly: true } },
+    { name: 'source', type: 'text', label: 'المصدر', admin: { readOnly: true, position: 'sidebar', description: 'الصفحة التي أُرسل منها الطلب، مثال: article:logo-mistakes' } },
     { name: 'visitorLocale', type: 'text', label: 'لغة الزائر', admin: { readOnly: true, position: 'sidebar' } },
     {
       name: 'status',

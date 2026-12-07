@@ -12,6 +12,8 @@ export function pageMetadata({
   description,
   image,
   type = 'website',
+  locales = LOCALES,
+  noindex = false,
 }: {
   locale: Locale
   path: string
@@ -19,13 +21,17 @@ export function pageMetadata({
   description: string
   image?: { url: string; width?: number; height?: number }
   type?: 'website' | 'article'
+  /** The languages this page exists in (hreflang). */
+  locales?: readonly Locale[]
+  noindex?: boolean
 }): Metadata {
   return {
+    ...(noindex ? { robots: { index: false, follow: false } } : {}),
     title: path ? `${title} — M Creative` : title,
     description,
     alternates: {
       canonical: `/${locale}${path}`,
-      languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}${path}`])),
+      languages: Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])),
     },
     openGraph: {
       type,

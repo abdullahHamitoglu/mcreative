@@ -11,7 +11,7 @@ function pathForLocale(pathname: string, locale: Locale): string {
   return `/${[locale, ...rest].join('/')}`
 }
 
-export function LocaleSwitcher({ locale, label }: { locale: Locale; label: string }) {
+export function LocaleSwitcher({ locale, label, available = LOCALES }: { locale: Locale; label: string; available?: readonly Locale[] }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -50,7 +50,7 @@ export function LocaleSwitcher({ locale, label }: { locale: Locale; label: strin
         <ChevronDownIcon />
       </button>
       <ul id="lang-menu" className="lang-menu" hidden={!open}>
-        {LOCALES.filter((l) => l !== locale).map((l) => (
+        {LOCALES.filter((l) => l !== locale && available.includes(l)).map((l) => (
           <li key={l}>
             {/* A full page load on purpose: <html lang/dir> and the fonts change with the locale. */}
             <a href={pathForLocale(pathname, l)} lang={l} hrefLang={l}>

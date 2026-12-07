@@ -12,6 +12,7 @@ import { Services } from './collections/Services'
 import { Offers } from './collections/Offers'
 import { Markets } from './collections/Markets'
 import { Projects } from './collections/Projects'
+import { Articles } from './collections/Articles'
 import { Inquiries } from './collections/Inquiries'
 import { SiteSettings } from './globals/SiteSettings'
 import { Homepage } from './globals/Homepage'
@@ -57,7 +58,7 @@ export default buildConfig({
       ],
     },
   },
-  collections: [Users, Media, Services, Offers, Markets, Projects, Inquiries],
+  collections: [Users, Media, Services, Offers, Markets, Projects, Articles, Inquiries],
   globals: [SiteSettings, Homepage, AboutPage],
   endpoints: [uploadEndpoint],
   plugins: [keepRowIdsPlugin, mcp],

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
+import Link from 'next/link'
 import { SITE_DOMAIN } from '@/content/site'
-import { getDictionary } from '@/i18n/dictionary'
+import { getDictionary, type Dictionary } from '@/i18n/dictionary'
 import type { Locale } from '@/i18n/locales'
 import { resolveNav } from '@/lib/nav'
 import { getSiteData, type SiteData } from '@/lib/site-data'
@@ -9,7 +10,7 @@ import { RevealObserver } from './RevealObserver'
 
 const SOCIAL_LABELS = { instagram: 'Instagram', linkedin: 'LinkedIn', whatsapp: 'WhatsApp' } as const
 
-function Footer({ site }: { site: SiteData }) {
+function Footer({ site, locale, dict }: { site: SiteData; locale: Locale; dict: Dictionary['articles'] }) {
   return (
     <footer className="footer">
       <div className="container footer-in">
@@ -18,6 +19,11 @@ function Footer({ site }: { site: SiteData }) {
           <img src="/assets/brand/logo-on-dark.svg" width={145} height={28} alt={site.siteName} />
           <span>{site.tagline}</span>
         </div>
+        <ul className="footer-social footer-links">
+          <li>
+            <Link href={`/${locale}/articles`}>{dict.nav}</Link>
+          </li>
+        </ul>
         {site.socials.length > 0 && (
           <ul className="footer-social">
             {site.socials.map(({ key, href }) => (
@@ -36,7 +42,18 @@ function Footer({ site }: { site: SiteData }) {
 }
 
 /** Header, footer and page behaviour shared by every page. `path` is the page path without the locale. */
-export async function PageShell({ locale, path, children }: { locale: Locale; path: string; children: ReactNode }) {
+export async function PageShell({
+  locale,
+  path,
+  children,
+  availableLocales,
+}: {
+  locale: Locale
+  path: string
+  children: ReactNode
+  /** The languages the switcher offers: a page that exists in some languages only (an article) lists those. */
+  availableLocales?: readonly Locale[]
+}) {
   const site = await getSiteData(locale)
   const dict = getDictionary(locale).shell
   const isHome = path === ''
@@ -46,9 +63,9 @@ export async function PageShell({ locale, path, children }: { locale: Locale; pa
       <a className="skip-link" href="#main">
         {dict.skipToContent}
       </a>
-      <Header nav={resolveNav(site.nav, locale, isHome, path)} locale={locale} isHome={isHome} dict={dict} />
+      <Header nav={resolveNav(site.nav, locale, isHome, path)} locale={locale} isHome={isHome} dict={dict} availableLocales={availableLocales} />
       <main id="main">{children}</main>
-      <Footer site={site} />
+      <Footer site={site} locale={locale} dict={getDictionary(locale).articles} />
       <RevealObserver key={path} />
     </>
   )

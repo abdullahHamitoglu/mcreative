@@ -50,11 +50,13 @@ export function Header({
   locale,
   isHome,
   dict,
+  availableLocales,
 }: {
   nav: NavLink[]
   locale: Locale
   isHome: boolean
   dict: Dictionary['shell']
+  availableLocales?: readonly Locale[]
 }) {
   const scrolled = useScrolled()
   const active = useActiveSection(nav)
@@ -117,7 +119,7 @@ export function Header({
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`${latin(l.label)}${isActive ? ' active' : ''}`.trim() || undefined}
+                  className={`${latin(l.label)}${isActive ? ' active' : ''}${l.wide ? ' nav-wide' : ''}`.trim() || undefined}
                   aria-current={l.current ? 'page' : isActive ? 'true' : undefined}
                 >
                   {l.label}
@@ -126,7 +128,7 @@ export function Header({
             })}
           </nav>
           <div className="header-actions">
-            <LocaleSwitcher locale={locale} label={dict.language} />
+            <LocaleSwitcher locale={locale} label={dict.language} available={availableLocales} />
             <CtaLink href={contactHref} topic="idea" className="btn btn-primary btn-sm">
               {dict.cta}
             </CtaLink>

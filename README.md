@@ -24,7 +24,7 @@ pnpm dev
 
 | المسار | المحتوى |
 |---|---|
-| `src/app/(frontend)/[locale]/` | الصفحات: الرئيسية، `projects`، `projects/[slug]`، `services`، `offers`، `markets`، `about` |
+| `src/app/(frontend)/[locale]/` | الصفحات: الرئيسية، `projects`، `projects/[slug]`، `articles`، `articles/[slug]`، `services`، `offers`، `markets`، `about` |
 | `src/app/(frontend)/site.css` | ملف التصميم المعتمد كما هو. الإضافات في `additions.css` (مبدّل اللغة والصفحات الداخلية) |
 | `src/app/(payload)/` | لوحة التحكم وواجهات Payload |
 | `src/components/site/` | مكوّنات الواجهة |
@@ -35,6 +35,8 @@ pnpm dev
 | `public/assets/` | الخطوط والشعارات وصور الهوية |
 | `sync/` | سكربت المزامنة ونسخة المشاريع وصورها |
 
+`sitemap.xml` و`robots.txt` يُولَّدان من `src/app/sitemap.ts` و`src/app/robots.ts`. الإضافات الخاصة بالمقالات في `articles.css`.
+
 Tailwind موجود ببادئة `tw:` وبدون preflight حتى لا يغيّر التصميم.
 
 ## المحتوى في لوحة التحكم
@@ -42,6 +44,7 @@ Tailwind موجود ببادئة `tw:` وبدون preflight حتى لا يغيّ
 - **Home Page** و**Site Settings**: نصوص الصفحة الرئيسية والقائمة والفوتر والتواصل. أي حقل فارغ يظهر مكانه النص الافتراضي من `src/content/`.
 - **Projects**: المشاريع. فعّل `syncLocked` على مشروع حتى لا يغيّره الاستيراد.
 - **Inquiries**: طلبات نموذج التواصل (يراها المستخدم المسجّل فقط). إذا ضُبط `SMTP_HOST` يُرسل إشعار إلى بريد التواصل في Site Settings.
+- **Articles**: مقالات تعليمية ترافق منشورات السوشيال ميديا. المحتوى بلوكات (نص Markdown، خطوات، تنبيه، غلط/صح، صورة، «نقدر نساعدك») ويُكتب لكل لغة على حدة. المقال يظهر بلغة فقط إذا اكتمل فيها العنوان والملخص والمحتوى. الحالة الافتراضية `draft`، والمسودة لا تظهر للزوار (لا بالصفحات ولا بـ `/api/articles`). معاينة المسودة: `/{locale}/articles/{slug}?preview=1` لمستخدم مسجّل فقط. رقم واتساب في Site Settings يفعّل زر واتساب بالمقالات، وبدونه يرجع الزر إلى نموذج التواصل. طلبات النموذج من المقال تُحفظ بالموضوع `help` وحقل `source` (`article:<slug>`).
 - **Services / Offers / Markets / About**: صفحات داخلية غير موجودة في القائمة الرئيسية. تُضاف من Site Settings عند الحاجة.
 
 `pnpm seed` يملأ الناقص فقط. `pnpm seed --force` يستبدل المحتوى الموجود بالنصوص الافتراضية.
@@ -72,7 +75,7 @@ claude mcp add --transport http mcreative https://mcreative.agency/api/mcp --hea
 
 | المحتوى | المتاح |
 |---|---|
-| Projects وServices وOffers وMarkets | قراءة، إضافة، تعديل، حذف |
+| Projects وServices وOffers وMarkets وArticles | قراءة، إضافة، تعديل، حذف |
 | Media | قراءة، رفع، استبدال ملف، تعديل النص البديل، حذف |
 | Home Page وSite Settings وAbout Page | قراءة، تعديل |
 | Inquiries | قراءة، تعديل الحالة، حذف |
@@ -83,6 +86,8 @@ claude mcp add --transport http mcreative https://mcreative.agency/api/mcp --hea
 - `uploadMedia`: من رابط `https` عام، أو base64 للصور الصغيرة جداً.
 - `createUploadLink`: لملف على جهازك. يعطي رابطاً صالحاً 15 دقيقة، والرفع بالأمر `curl -T "photo.png" "<الرابط>"`.
 - مع `id` صورة موجودة، الأداتان تستبدلان ملفها في كل الصفحات التي تستخدمها.
+
+**المقالات عبر MCP:** المقال الجديد يُنشأ `draft` دائماً ويُنشر فقط بطلب صريح. تُكتب العربية أولاً، ثم `update` بـ `locale: "en"` وبعدها `"tr"`، وكل لغة بكل نصوصها وبلوكاتها. الوصف الكامل لأشكال البلوكات في وصف الأداة `createArticles`. المفاتيح الموجودة قبل إضافة المقالات لا تأخذ صلاحيات `articles` تلقائياً: افتح المفتاح وفعّل find وcreate وupdate (والحذف عند الحاجة).
 
 المفتاح يعمل بصلاحية صاحبه، فعامله مثل كلمة المرور. لإيقافه: **Revoke API key**.
 

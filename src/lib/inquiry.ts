@@ -1,4 +1,4 @@
-export const TOPICS = ['idea', 'ai', 'vibe'] as const
+export const TOPICS = ['idea', 'ai', 'vibe', 'help'] as const
 export type Topic = (typeof TOPICS)[number]
 
 export interface InquiryInput {
@@ -6,11 +6,22 @@ export interface InquiryInput {
   contact: string
   topic: Topic
   brief: string
+  /** Where the visitor came from, e.g. "article:logo-mistakes". Absent when it is not valid. */
+  source?: string
 }
 
 export type InquiryField = 'name' | 'contact'
 
-const LIMITS = { name: 120, contact: 200, brief: 4000 } as const
+const LIMITS = { name: 120, contact: 200, brief: 4000, source: 120 } as const
+
+const SOURCE = /^[a-z0-9:-]+$/
+
+/** The page that sent the form: short, lowercase letters, digits, ":" and "-". Anything else is ignored. */
+export function parseSource(value: unknown): string | undefined {
+  return typeof value === 'string' && value.length > 0 && value.length <= LIMITS.source && SOURCE.test(value) ? value : undefined
+}
+
+export const articleSource = (slug: string): string => `article:${slug}`
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PHONE = /^\+?[\d\s().-]+$/
@@ -38,6 +49,8 @@ export function parseInquiry(data: FormData): { value: InquiryInput; invalid: In
     topic: isTopic(topic) ? topic : 'idea',
     brief: read(data, 'brief', LIMITS.brief),
   }
+  const source = parseSource(data.get('source'))
+  if (source) value.source = source
   const invalid: InquiryField[] = [...(value.name ? [] : ['name' as const]), ...(isContact(value.contact) ? [] : ['contact' as const])]
   return { value, invalid }
 }

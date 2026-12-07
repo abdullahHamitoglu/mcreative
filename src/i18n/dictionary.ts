@@ -1,3 +1,5 @@
+import type { PluralTexts } from '../lib/articles'
+import type { ArticleCategory } from '../lib/article-types'
 import type { Locale } from './locales'
 import { ar } from './dictionaries/ar'
 import { en } from './dictionaries/en'
@@ -27,6 +29,7 @@ export interface Dictionary {
     topicAi: string
     /** Contains the literal token "{price}". */
     topicVibe: string
+    topicHelp: string
     brief: string
     briefPlaceholder: string
     submit: string
@@ -57,6 +60,45 @@ export interface Dictionary {
     gallery: string
     sourceUrl: string
     liveUrl: string
+  }
+  articles: {
+    nav: string
+    eyebrow: string
+    title: string
+    subtitle: string
+    metaDescription: string
+    filterLabel: string
+    all: string
+    categories: Record<ArticleCategory, string>
+    /** Contains the literal token "{minutes}". */
+    readingTime: PluralTexts
+    backToAll: string
+    tocTitle: string
+    relatedTitle: string
+    draftNotice: string
+    empty: string
+    emptyCta: string
+    pagination: string
+    previous: string
+    next: string
+    /** Contains the literal tokens "{page}" and "{total}". */
+    pageOf: string
+    wrong: string
+    right: string
+    tips: { tip: string; warning: string; note: string }
+    ctaHeading: string
+    ctaText: string
+    ctaPrimary: string
+    ctaWhatsapp: string
+    /** Contains the literal token "{title}". */
+    whatsappMessage: string
+    relatedServiceLabel: string
+    relatedOfferLabel: string
+    relatedService: string
+    relatedOffer: string
+    formEyebrow: string
+    formTitle: string
+    formSubtitle: string
   }
   services: { eyebrow: string; title: string; description: string }
   offers: { eyebrow: string; title: string; description: string }

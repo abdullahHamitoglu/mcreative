@@ -20,7 +20,7 @@ async function notify(payload: Payload, inquiry: InquiryInput): Promise<void> {
     await payload.sendEmail({
       to: contact.email,
       subject: `M Creative — ${inquiry.name.replace(/[\r\n]+/g, ' ')} (${inquiry.topic})`,
-      text: [inquiry.name, inquiry.contact, inquiry.topic, '', inquiry.brief].join('\n'),
+      text: [inquiry.name, inquiry.contact, inquiry.topic, ...(inquiry.source ? [`source: ${inquiry.source}`] : []), '', inquiry.brief].join('\n'),
     })
   } catch (err) {
     payload.logger.error({ err, msg: 'Contact form: the notification email failed' })
