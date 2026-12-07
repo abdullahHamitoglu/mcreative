@@ -4,10 +4,6 @@ import { LOCALES, type Locale } from '@/i18n/locales'
 const OG_LOCALE: Record<Locale, string> = { ar: 'ar_AR', en: 'en_US', tr: 'tr_TR' }
 const DEFAULT_OG = { url: '/assets/brand/og-image.jpg', width: 1200, height: 630 }
 
-export function siteUrl(): URL {
-  return new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000')
-}
-
 /** `path` is the page path without the locale prefix: '' for home, '/projects', … */
 export function pageMetadata({
   locale,

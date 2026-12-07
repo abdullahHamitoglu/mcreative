@@ -16,6 +16,10 @@ import { Inquiries } from './collections/Inquiries'
 import { SiteSettings } from './globals/SiteSettings'
 import { Homepage } from './globals/Homepage'
 import { AboutPage } from './globals/AboutPage'
+import { siteUrl } from './lib/site-url'
+import { uploadEndpoint } from './mcp/media'
+import { mcp } from './mcp/plugin'
+import { keepRowIdsPlugin } from './mcp/row-ids'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -36,6 +40,14 @@ export default buildConfig({
     meta: {
       title: 'M Creative — Admin',
       description: 'M Creative content admin',
+      // Payload builds its default share image from localhost, so the admin uses the site's own image.
+      defaultOGImageType: 'off',
+      openGraph: {
+        siteName: 'M Creative',
+        title: 'M Creative — Admin',
+        description: 'M Creative content admin',
+        images: [{ url: new URL('/assets/brand/og-image.jpg', siteUrl()).href, width: 1200, height: 630 }],
+      },
       icons: [
         {
           rel: 'icon',
@@ -47,6 +59,8 @@ export default buildConfig({
   },
   collections: [Users, Media, Services, Offers, Markets, Projects, Inquiries],
   globals: [SiteSettings, Homepage, AboutPage],
+  endpoints: [uploadEndpoint],
+  plugins: [keepRowIdsPlugin, mcp],
   localization: {
     locales: [
       { label: 'العربية', code: 'ar', rtl: true },
@@ -59,22 +73,20 @@ export default buildConfig({
   },
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET || '',
-  email: nodemailerAdapter({
-    defaultFromAddress: env.EMAIL_FROM_ADDRESS || 'no-reply@mcreative.example',
-    defaultFromName: env.EMAIL_FROM_NAME || 'M Creative',
-    ...(env.SMTP_HOST
-      ? {
-          transportOptions: {
-            host: env.SMTP_HOST,
-            port: Number(env.SMTP_PORT || 587),
-            secure: env.SMTP_SECURE === 'true',
-            ...(env.SMTP_USER && env.SMTP_PASS
-              ? { auth: { user: env.SMTP_USER, pass: env.SMTP_PASS } }
-              : {}),
-          },
-        }
-      : {}),
-  }),
+  // Without SMTP Payload writes emails to the log. The adapter would instead ask ethereal.email for a test
+  // account at every start, and the whole site fails to start when that request fails.
+  email: env.SMTP_HOST
+    ? nodemailerAdapter({
+        defaultFromAddress: env.EMAIL_FROM_ADDRESS || 'no-reply@mcreative.example',
+        defaultFromName: env.EMAIL_FROM_NAME || 'M Creative',
+        transportOptions: {
+          host: env.SMTP_HOST,
+          port: Number(env.SMTP_PORT || 587),
+          secure: env.SMTP_SECURE === 'true',
+          ...(env.SMTP_USER && env.SMTP_PASS ? { auth: { user: env.SMTP_USER, pass: env.SMTP_PASS } } : {}),
+        },
+      })
+    : undefined,
   sharp,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

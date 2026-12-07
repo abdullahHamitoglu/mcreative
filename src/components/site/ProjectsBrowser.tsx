@@ -16,6 +16,8 @@ export function ProjectsBrowser({ projects, locale, dict }: { projects: ProjectC
 
   useEffect(() => {
     const hash = window.location.hash.slice(1)
+    // The hash exists only in the browser: reading it during render would not match the server's HTML.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (isDiscipline(hash)) setFilter(hash)
   }, [])
 

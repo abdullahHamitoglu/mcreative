@@ -1,19 +1,12 @@
 import type { ReactNode } from 'react'
 import type { Metadata, Viewport } from 'next'
-import { Montserrat } from 'next/font/google'
 import { notFound } from 'next/navigation'
-import { LOCALES, isLocale, isRtl } from '@/i18n/locales'
-import { siteUrl } from '@/lib/metadata'
+import { LOCALES, isLocale, isRtl, type Locale } from '@/i18n/locales'
+import { siteUrl } from '@/lib/site-url'
 import '../globals.css'
 
-// Loew's web files have no ğ / ş / İ, so Turkish uses one complete font instead of mixed letters.
-const montserrat = Montserrat({
-  subsets: ['latin', 'latin-ext'],
-  variable: '--font-tr',
-  display: 'swap',
-  weight: ['400', '500', '700'],
-  preload: false,
-})
+// Only the headline font of the page's script is preloaded (design.md §14).
+const HEADLINE_FONT: Record<Locale, string> = { ar: 'ko-sans-arabic-700', en: 'loew-latin-700', tr: 'montserrat-latin' }
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }))
@@ -38,19 +31,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
 
   return (
     // The inline script adds the "js" class before hydration, hence suppressHydrationWarning.
-    <html lang={locale} dir={isRtl(locale) ? 'rtl' : 'ltr'} className={locale === 'tr' ? montserrat.variable : undefined} suppressHydrationWarning>
+    <html lang={locale} dir={isRtl(locale) ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        {/* Only the headline font of the page's script is preloaded (design.md §14). */}
-        {locale !== 'tr' && (
-          <link
-            rel="preload"
-            href={`/assets/fonts/${locale === 'ar' ? 'ko-sans-arabic' : 'loew-latin'}-700.woff2`}
-            as="font"
-            type="font/woff2"
-            crossOrigin="anonymous"
-          />
-        )}
+        <link rel="preload" href={`/assets/fonts/${HEADLINE_FONT[locale]}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>{children}</body>
     </html>

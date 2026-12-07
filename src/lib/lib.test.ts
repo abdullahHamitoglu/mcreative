@@ -5,6 +5,7 @@ import { resolveNav } from './nav'
 import { mediaImage, normalizeUrl } from './payload-helpers'
 import { featuredFirst, galleryRows, mixed, toDetail } from './projects'
 import { createRateLimiter } from './rate-limit'
+import { resolveSiteUrl } from './site-url'
 import { metaDescription, plain, shortKashida, splitHighlight, splitTitle } from './text'
 import type { Project } from '../payload-types'
 
@@ -51,6 +52,12 @@ test('parseInquiry trims, caps length, defaults the topic, and reports invalid f
 test('rate limiter blocks after the limit and opens again after the window', () => {
   const allow = createRateLimiter({ max: 2, windowMs: 100 })
   assert.deepEqual([allow('a', 0), allow('a', 1), allow('a', 2), allow('b', 2), allow('a', 101)], [true, true, false, true, true])
+})
+
+test('the public address is never localhost', () => {
+  for (const bad of [undefined, '', 'mcreative', 'ftp://a.b', 'http://localhost:3000', 'http://127.0.0.1', 'http://0.0.0.0:3000', 'http://[::1]:3000'])
+    assert.equal(resolveSiteUrl(bad).origin, 'https://mcreative.agency', bad)
+  assert.equal(resolveSiteUrl(' https://trial.example.com/ ').origin, 'https://trial.example.com')
 })
 
 test('normalizeUrl adds https and rejects other schemes', () => {

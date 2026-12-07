@@ -1,10 +1,22 @@
 import path from 'path'
 import type { CollectionConfig } from 'payload'
 
+const FILE_FIELDS = ['filename', 'mimeType', 'filesize', 'width', 'height', 'url', 'thumbnailURL', 'sizes'] as const
+
 export const Media: CollectionConfig = {
   slug: 'media',
   access: {
     read: () => true,
+  },
+  hooks: {
+    beforeChange: [
+      // The MCP update tool also offers the file details as fields. Without a new file they stay as they
+      // are, because a changed name would only break the link to the file on disk.
+      ({ data, operation, originalDoc, req }) =>
+        operation === 'update' && req.payloadAPI === 'MCP' && !req.file
+          ? { ...data, ...Object.fromEntries(FILE_FIELDS.map((name) => [name, originalDoc?.[name]])) }
+          : data,
+    ],
   },
   fields: [
     {

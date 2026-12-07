@@ -1,12 +1,12 @@
 # M Creative — موقع «شركاء في النجاح»
 
-موقع M Creative على **Next.js 15 + Payload CMS 3 + MongoDB**، بثلاث لغات (العربية، الإنجليزية، التركية). التصميم هو المعتمد في [`design.md`](design.md).
+موقع M Creative على **Next.js 16 + Payload CMS 3 + MongoDB**، بثلاث لغات (العربية، الإنجليزية، التركية). التصميم هو المعتمد في [`design.md`](design.md).
 
 > ⚠ **المستودع خاص (private) لحين تأكيد ترخيص خطّي KO Sans وLoew للويب.** المجلد `public/assets/fonts/` فيه ملفات الخطوط، والمستودع العام يُعتبر توزيعاً علنياً لها. لا تحوّله إلى عام ولا تنشر الموقع قبل التأكيد.
 
 ## التشغيل المحلي
 
-المتطلبات: Node 20 أو أحدث، pnpm، Docker (لقاعدة البيانات).
+المتطلبات: Node 22.18 أو أحدث، pnpm، Docker (لقاعدة البيانات).
 
 ```bash
 cp .env.example .env        # ثم ضع قيمة PAYLOAD_SECRET
@@ -31,6 +31,7 @@ pnpm dev
 | `src/content/` | النصوص الافتراضية لكل لغة |
 | `src/globals/` و`src/collections/` | نموذج المحتوى في Payload |
 | `src/scripts/` | `seed` و`import-projects` |
+| `src/mcp/` | ربط أدوات الذكاء الاصطناعي (MCP) ورفع الصور من خلالها |
 | `public/assets/` | الخطوط والشعارات وصور الهوية |
 | `sync/` | سكربت المزامنة ونسخة المشاريع وصورها |
 
@@ -56,6 +57,35 @@ pnpm import:projects    # يدخلها إلى Payload
 
 الخطوتان آمنتان للتكرار. الاستيراد يحدّث المشروع الموجود بنفس الـ slug، ولا يحذف شيئاً، ولا يغيّر `liveUrl` و`team`. إذا فشل مصدر تبقى آخر نسخة منه.
 
+## الربط بأدوات الذكاء الاصطناعي (MCP)
+
+الموقع فيه خادم MCP على `/api/mcp` من الإضافة الرسمية [`@payloadcms/plugin-mcp`](https://payloadcms.com/docs/plugins/mcp). أي أداة تدعم MCP (Claude وCursor وOpenBot…) تقدر تقرأ محتوى الموقع وتعدّله.
+
+1. في لوحة التحكم: **MCP → API Keys → Create New**.
+2. اضغط **Generate new API key** وانسخ المفتاح. يظهر مرة واحدة فقط.
+3. راجع الصلاحيات على الجانب ثم **Save**. القراءة والإضافة والتعديل مفعّلة للمحتوى. الحذف وطلبات الزوار والمستخدمون مقفلة حتى تفعّلها.
+4. اربط الأداة، مثلاً Claude Code:
+
+```bash
+claude mcp add --transport http mcreative https://mcreative.agency/api/mcp --header "Authorization: Bearer <المفتاح>"
+```
+
+| المحتوى | المتاح |
+|---|---|
+| Projects وServices وOffers وMarkets | قراءة، إضافة، تعديل، حذف |
+| Media | قراءة، رفع، استبدال ملف، تعديل النص البديل، حذف |
+| Home Page وSite Settings وAbout Page | قراءة، تعديل |
+| Inquiries | قراءة، تعديل الحالة، حذف |
+| Users | قراءة فقط |
+
+**الصور** (JPEG وPNG وWebP وGIF وAVIF حتى 25MB):
+
+- `uploadMedia`: من رابط `https` عام، أو base64 للصور الصغيرة جداً.
+- `createUploadLink`: لملف على جهازك. يعطي رابطاً صالحاً 15 دقيقة، والرفع بالأمر `curl -T "photo.png" "<الرابط>"`.
+- مع `id` صورة موجودة، الأداتان تستبدلان ملفها في كل الصفحات التي تستخدمها.
+
+المفتاح يعمل بصلاحية صاحبه، فعامله مثل كلمة المرور. لإيقافه: **Revoke API key**.
+
 ## الفحص
 
 ```bash
@@ -69,6 +99,6 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm build
 الدفع إلى `main` ينشر تلقائياً. قبل النشر:
 
 1. تأكيد ترخيص الخطوط (التحذير أعلاه).
-2. متغيّرات البيئة: `PAYLOAD_SECRET` و`DATABASE_URI` و`NEXT_PUBLIC_SERVER_URL` (النطاق الفعلي، تعتمد عليه روابط المشاركة وcanonical) و`SMTP_*` عند الحاجة.
+2. متغيّرات البيئة: `PAYLOAD_SECRET` و`DATABASE_URI` و`NEXT_PUBLIC_SERVER_URL` (اختياري، لروابط المشاركة وcanonical. بدونه يُستخدم `https://mcreative.agency`، وقيمة localhost تُتجاهل) و`SMTP_*` عند الحاجة.
 3. مجلد `media/` على volume دائم، وإلا تضيع الصور المرفوعة مع كل نشر.
 4. نسخة احتياطية من قاعدة البيانات، ثم بعد أول نشر: `pnpm seed` و`pnpm import:projects` على الخادم.
