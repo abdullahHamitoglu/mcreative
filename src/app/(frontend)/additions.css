@@ -25,10 +25,25 @@ html[dir='ltr'] select.input{background-position:right 16px center}
 .lang-menu a{display:flex;align-items:center;min-height:44px;padding-inline:12px;border-radius:10px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.8)}
 .lang-menu a:hover{background:rgba(255,255,255,.08);color:var(--mc-white)}
 
-/* ============ Footer links (only when filled in Site Settings) ============ */
-.footer-social{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;font-size:15px}
-.footer-social a{display:inline-flex;align-items:center;min-height:44px;color:rgba(243,248,255,.8)}
-.footer-social a:hover{color:var(--mc-white)}
+/* ============ Social buttons (header, drawer, footer) ============ */
+.social-btn{transition:background-color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.social-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+.drawer-foot{display:flex;flex-direction:column;gap:16px}
+.drawer-socials{display:flex;align-items:center;justify-content:center;gap:12px}
+@media (max-width:640px){
+  .header-in{gap:12px}
+  .header-actions{gap:8px}
+  .brand-logo{height:24px}
+}
+
+/* ============ Footer links & social pills ============ */
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;font-size:15px}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px;color:rgba(243,248,255,.8);transition:color .3s var(--ease)}
+.footer-links a:hover{color:var(--mc-white)}
+.footer-social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;font-size:15px}
+.footer-social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--mc-white);transition:background-color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.footer-social a:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+.footer-social a svg{width:18px;height:18px;flex:none}
 
 /* ============ Secondary pages (services, offers, markets, about, 404) ============ */
 .sec.light .sec-head h2{color:var(--mc-text)}

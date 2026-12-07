@@ -6,9 +6,8 @@ import type { Locale } from '@/i18n/locales'
 import { resolveNav } from '@/lib/nav'
 import { getSiteData, type SiteData } from '@/lib/site-data'
 import { Header } from './Header'
+import { SOCIAL_ICONS, SOCIAL_LABELS } from './icons'
 import { RevealObserver } from './RevealObserver'
-
-const SOCIAL_LABELS = { instagram: 'Instagram', linkedin: 'LinkedIn', whatsapp: 'WhatsApp' } as const
 
 function Footer({ site, locale, dict }: { site: SiteData; locale: Locale; dict: Dictionary['articles'] }) {
   return (
@@ -19,7 +18,7 @@ function Footer({ site, locale, dict }: { site: SiteData; locale: Locale; dict: 
           <img src="/assets/brand/logo-on-dark.svg" width={145} height={28} alt={site.siteName} />
           <span>{site.tagline}</span>
         </div>
-        <ul className="footer-social footer-links">
+        <ul className="footer-links">
           <li>
             <Link href={`/${locale}/articles`}>{dict.nav}</Link>
           </li>
@@ -29,7 +28,8 @@ function Footer({ site, locale, dict }: { site: SiteData; locale: Locale; dict: 
             {site.socials.map(({ key, href }) => (
               <li key={key}>
                 <a href={href} target="_blank" rel="noopener noreferrer" className="latin">
-                  {SOCIAL_LABELS[key]}
+                  {SOCIAL_ICONS[key]}
+                  <span>{SOCIAL_LABELS[key]}</span>
                 </a>
               </li>
             ))}
@@ -63,7 +63,7 @@ export async function PageShell({
       <a className="skip-link" href="#main">
         {dict.skipToContent}
       </a>
-      <Header nav={resolveNav(site.nav, locale, isHome, path)} locale={locale} isHome={isHome} dict={dict} availableLocales={availableLocales} />
+      <Header nav={resolveNav(site.nav, locale, isHome, path)} socials={site.socials} locale={locale} isHome={isHome} dict={dict} availableLocales={availableLocales} />
       <main id="main">{children}</main>
       <Footer site={site} locale={locale} dict={getDictionary(locale).articles} />
       <RevealObserver key={path} />

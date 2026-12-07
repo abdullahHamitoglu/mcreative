@@ -416,7 +416,7 @@ export interface Article {
    */
   excerpt: string;
   /**
-   * تظهر بنسبة 16:10 في البطاقة. يمكن استخدام صورة المنشور نفسها
+   * المقاس المعتمد 1600×1000 (نسبة 16:10) في البطاقة وصفحة المقال. ضع العنصر الرئيسي في المنتصف بدون نص داخل الصورة.
    */
   coverImage: string | Media;
   /**
@@ -1453,7 +1453,7 @@ export interface SiteSetting {
     whatsapp?: string | null;
   };
   /**
-   * تظهر في الفوتر عند تعبئتها فقط
+   * تظهر في الهيدر والفوتر عند تعبئتها فقط
    */
   socials?: {
     instagram?: string | null;

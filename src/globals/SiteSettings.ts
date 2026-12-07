@@ -61,7 +61,7 @@ export const SiteSettings: GlobalConfig = {
       name: 'socials',
       type: 'group',
       label: 'التواصل الاجتماعي',
-      admin: { description: 'تظهر في الفوتر عند تعبئتها فقط' },
+      admin: { description: 'تظهر في الهيدر والفوتر عند تعبئتها فقط' },
       fields: [
         { name: 'instagram', type: 'text', admin: { placeholder: 'https://instagram.com/username' } },
         { name: 'linkedin', type: 'text', admin: { placeholder: 'https://linkedin.com/company/name' } },
