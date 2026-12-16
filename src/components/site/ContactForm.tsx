@@ -4,12 +4,26 @@ import { useEffect, useRef, useState, useTransition, type FormEvent } from 'reac
 import { submitInquiry, type InquiryResult } from '@/app/(frontend)/actions'
 import type { Dictionary } from '@/i18n/dictionary'
 import type { Locale } from '@/i18n/locales'
-import { isTopic, parseInquiry, type InquiryField } from '@/lib/inquiry'
+import { isTopic, parseInquiry, type InquiryField, type Topic } from '@/lib/inquiry'
 import { TOPIC_EVENT } from './CtaLink'
 
 const FIELDS: InquiryField[] = ['name', 'contact']
 
-export function ContactForm({ dict, locale, price }: { dict: Dictionary['form']; locale: Locale; price: string }) {
+export function ContactForm({
+  dict,
+  locale,
+  price,
+  defaultTopic = 'idea',
+  source,
+}: {
+  dict: Dictionary['form']
+  locale: Locale
+  price: string
+  /** The topic that is selected when the page opens (the article pages ask for help). */
+  defaultTopic?: Topic
+  /** Where the form is: sent with the request, e.g. "article:logo-mistakes". */
+  source?: string
+}) {
   const formRef = useRef<HTMLFormElement>(null)
   const [invalid, setInvalid] = useState<InquiryField[]>([])
   const [status, setStatus] = useState('')
@@ -98,16 +112,18 @@ export function ContactForm({ dict, locale, price }: { dict: Dictionary['form'];
       })}
       <label className="field">
         <span className="lbl">{dict.topic}</span>
-        <select id="field-topic" name="topic" className="input" defaultValue="idea">
+        <select id="field-topic" name="topic" className="input" defaultValue={defaultTopic}>
           <option value="idea">{dict.topicIdea}</option>
           <option value="ai">{dict.topicAi}</option>
           <option value="vibe">{dict.topicVibe.replace('{price}', price)}</option>
+          <option value="help">{dict.topicHelp}</option>
         </select>
       </label>
       <label className="field">
         <span className="lbl">{dict.brief}</span>
         <textarea id="field-brief" name="brief" rows={4} className="input" placeholder={dict.briefPlaceholder} maxLength={4000} />
       </label>
+      {source && <input type="hidden" name="source" value={source} />}
       {/* Honeypot: people never see it, form-filling bots do. */}
       <input className="sr-only" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button type="submit" className="btn btn-primary" aria-disabled={pending}>

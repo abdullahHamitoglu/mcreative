@@ -29,6 +29,7 @@ export const Inquiries: CollectionConfig = {
       options: TOPICS.map((value) => ({ label: TOPIC_LABELS[value], value })),
     },
     { name: 'brief', type: 'textarea', label: 'نبذة عن المشروع', admin: { readOnly: true } },
+    { name: 'source', type: 'text', label: 'المصدر', admin: { readOnly: true, position: 'sidebar', description: 'الصفحة التي أُرسل منها الطلب، مثال: article:logo-mistakes' } },
     { name: 'visitorLocale', type: 'text', label: 'لغة الزائر', admin: { readOnly: true, position: 'sidebar' } },
     {
       name: 'status',

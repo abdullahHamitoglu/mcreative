@@ -5,9 +5,10 @@ import Link from 'next/link'
 import type { Dictionary } from '@/i18n/dictionary'
 import type { Locale } from '@/i18n/locales'
 import type { NavLink } from '@/lib/nav'
+import type { SiteData } from '@/lib/site-data'
 import { isLatinOnly } from '@/lib/text'
 import { CtaLink } from './CtaLink'
-import { CloseIcon, MenuIcon } from './icons'
+import { CloseIcon, MenuIcon, SOCIAL_ICONS, SOCIAL_LABELS } from './icons'
 import { LocaleSwitcher } from './LocaleSwitcher'
 
 function Logo() {
@@ -47,14 +48,18 @@ function useActiveSection(nav: NavLink[]): string | undefined {
 
 export function Header({
   nav,
+  socials = [],
   locale,
   isHome,
   dict,
+  availableLocales,
 }: {
   nav: NavLink[]
+  socials?: SiteData['socials']
   locale: Locale
   isHome: boolean
   dict: Dictionary['shell']
+  availableLocales?: readonly Locale[]
 }) {
   const scrolled = useScrolled()
   const active = useActiveSection(nav)
@@ -88,7 +93,7 @@ export function Header({
         first.focus()
       }
     }
-    const desktop = window.matchMedia('(min-width:1025px)')
+    const desktop = window.matchMedia('(min-width:1200px)')
     const onDesktop = () => desktop.matches && close(false)
 
     document.addEventListener('keydown', onKeydown)
@@ -126,7 +131,20 @@ export function Header({
             })}
           </nav>
           <div className="header-actions">
-            <LocaleSwitcher locale={locale} label={dict.language} />
+            <LocaleSwitcher locale={locale} label={dict.language} available={availableLocales} />
+            {socials.map(({ key, href }) => (
+              <a
+                key={key}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="icon-btn social-btn"
+                aria-label={SOCIAL_LABELS[key]}
+                title={SOCIAL_LABELS[key]}
+              >
+                {SOCIAL_ICONS[key]}
+              </a>
+            ))}
             <CtaLink href={contactHref} topic="idea" className="btn btn-primary btn-sm">
               {dict.cta}
             </CtaLink>
@@ -167,7 +185,25 @@ export function Header({
             </Link>
           ))}
         </nav>
-        <div>
+        <div className="drawer-foot">
+          {socials.length > 0 && (
+            <div className="drawer-socials">
+              {socials.map(({ key, href }) => (
+                <a
+                  key={key}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="icon-btn social-btn"
+                  aria-label={SOCIAL_LABELS[key]}
+                  title={SOCIAL_LABELS[key]}
+                  onClick={() => close(false)}
+                >
+                  {SOCIAL_ICONS[key]}
+                </a>
+              ))}
+            </div>
+          )}
           <CtaLink href={contactHref} topic="idea" className="btn btn-primary btn-block" onClick={() => close(false)}>
             {dict.ctaShort}
           </CtaLink>

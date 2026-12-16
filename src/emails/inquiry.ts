@@ -34,6 +34,7 @@ const briefBox = (brief: string): string => `
 export function inquiryEmail(inquiry: InquiryInput & { id: string; visitorLocale?: string | null }): Email {
   const name = oneLine(inquiry.name)
   const topic = TOPIC_LABELS[inquiry.topic]
+  const request = inquiry.topic === 'help' ? 'طلب مساعدة' : 'طلب شراكة'
   const language = inquiry.visitorLocale && isLocale(inquiry.visitorLocale) ? LOCALE_LABELS[inquiry.visitorLocale] : undefined
   const adminUrl = new URL(`/admin/collections/inquiries/${encodeURIComponent(inquiry.id)}`, siteUrl()).href
   const fields: [string, string][] = [
@@ -41,14 +42,15 @@ export function inquiryEmail(inquiry: InquiryInput & { id: string; visitorLocale
     ['وسيلة التواصل', inquiry.contact],
     ['الموضوع', topic],
     ...(language ? [['لغة الزائر', language] as [string, string]] : []),
+    ...(inquiry.source ? [['المصدر', inquiry.source] as [string, string]] : []),
   ]
   return {
     subject: `طلب جديد من ${name} — ${topic}`,
     html: renderEmail({
       preview: `${name} · ${topic}`,
       eyebrow: 'نموذج التواصل',
-      title: 'وصلك طلب شراكة جديد',
-      highlight: 'طلب شراكة',
+      title: `وصلك ${request} جديد`,
+      highlight: request,
       body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:-16px;">${fields.map(([label, value]) => row(label, value)).join('')}</table>${inquiry.brief ? briefBox(inquiry.brief) : ''}`,
       action: contactAction(inquiry.contact),
       secondary: { label: 'افتح الطلب في لوحة التحكم', href: adminUrl },

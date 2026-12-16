@@ -12,6 +12,14 @@ test('the inquiry email shows every field and links to the request in the admin'
   for (const part of ['Sara', 'sara@example.com', 'one\ntwo', '/admin/collections/inquiries/65a']) assert.ok(text.includes(part), part)
 })
 
+test('a help request from an article names its topic and the article it came from', () => {
+  const { subject, html, text } = inquiryEmail({ ...inquiry, topic: 'help', source: 'article:logo-mistakes' })
+  assert.equal(subject, 'طلب جديد من Sara — مساعدة بعد مقال')
+  assert.ok(html.includes('طلب مساعدة') && !html.includes('طلب شراكة'))
+  for (const body of [html, text]) assert.ok(body.includes('المصدر') && body.includes('article:logo-mistakes'))
+  assert.ok(!inquiryEmail(inquiry).text.includes('المصدر'))
+})
+
 test('visitor text cannot add HTML or break the subject line', () => {
   const { subject, html } = inquiryEmail({ ...inquiry, name: 'A\r\nBcc: x@y.z <img src=x>', contact: '"><a/href=//e.co>@b.co', brief: '</td><script>1</script> $& $1' })
   assert.ok(!/[\r\n]/.test(subject))

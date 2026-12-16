@@ -7,3 +7,4 @@
 @import 'tailwindcss/utilities.css' layer(utilities) prefix(tw);
 @import './site.css';
 @import './additions.css';
+@import './articles.css';
