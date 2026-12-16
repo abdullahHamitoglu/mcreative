@@ -31,6 +31,7 @@ pnpm dev
 | `src/content/` | النصوص الافتراضية لكل لغة |
 | `src/globals/` و`src/collections/` | نموذج المحتوى في Payload |
 | `src/scripts/` | `seed` و`import-projects` |
+| `src/emails/` | قوالب الإيميلات: إشعار نموذج التواصل وإعادة تعيين كلمة المرور. الإطار المشترك في `layout.ts` |
 | `src/mcp/` | ربط أدوات الذكاء الاصطناعي (MCP) ورفع الصور من خلالها |
 | `public/assets/` | الخطوط والشعارات وصور الهوية |
 | `sync/` | سكربت المزامنة ونسخة المشاريع وصورها |
@@ -99,6 +100,6 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm build
 الدفع إلى `main` ينشر تلقائياً. قبل النشر:
 
 1. تأكيد ترخيص الخطوط (التحذير أعلاه).
-2. متغيّرات البيئة: `PAYLOAD_SECRET` و`DATABASE_URI` و`NEXT_PUBLIC_SERVER_URL` (اختياري، لروابط المشاركة وcanonical. بدونه يُستخدم `https://mcreative.agency`، وقيمة localhost تُتجاهل) و`SMTP_*` عند الحاجة.
+2. متغيّرات البيئة: `PAYLOAD_SECRET` و`DATABASE_URI` و`NEXT_PUBLIC_SERVER_URL` (اختياري، لروابط المشاركة وcanonical. بدونه يُستخدم `https://mcreative.agency`، وقيمة localhost تُتجاهل) و`SMTP_*` للبريد. على السيرفر الحي إعدادات البريد في الملف `/etc/mcreative/smtp.env`، وهو مربوط في Dokploy (Mounts) على `/app/.env.production.local`. بعد تعديله أعد تشغيل التطبيق (Reload).
 3. مجلد `media/` على volume دائم، وإلا تضيع الصور المرفوعة مع كل نشر.
 4. نسخة احتياطية من قاعدة البيانات، ثم بعد أول نشر: `pnpm seed` و`pnpm import:projects` على الخادم.

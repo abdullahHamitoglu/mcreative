@@ -1,6 +1,13 @@
 export const TOPICS = ['idea', 'ai', 'vibe'] as const
 export type Topic = (typeof TOPICS)[number]
 
+/** For the team: admin and notification email. Visitors see the texts of the dictionaries. */
+export const TOPIC_LABELS: Record<Topic, string> = {
+  idea: 'منتج رقمي أو شراكة تقنية',
+  ai: 'ذكاء اصطناعي',
+  vibe: 'Vibe Coding',
+}
+
 export interface InquiryInput {
   name: string
   contact: string
@@ -15,11 +22,13 @@ const LIMITS = { name: 120, contact: 200, brief: 4000 } as const
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PHONE = /^\+?[\d\s().-]+$/
 
+export const isEmail = (value: string): boolean => EMAIL.test(value)
+
 export const isTopic = (value: unknown): value is Topic => (TOPICS as readonly unknown[]).includes(value)
 
 /** An email address, or a phone/WhatsApp number with at least 7 digits. */
 export function isContact(value: string): boolean {
-  if (EMAIL.test(value)) return true
+  if (isEmail(value)) return true
   const digits = value.replace(/\D/g, '').length
   return PHONE.test(value) && digits >= 7 && digits <= 15
 }

@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { TOPICS, TOPIC_LABELS } from '../lib/inquiry'
 
 /** Contact-form requests. Only the server action (Local API) creates them; the public API cannot. */
 export const Inquiries: CollectionConfig = {
@@ -25,11 +26,7 @@ export const Inquiries: CollectionConfig = {
       required: true,
       label: 'الموضوع',
       admin: { readOnly: true },
-      options: [
-        { label: 'منتج رقمي أو شراكة تقنية', value: 'idea' },
-        { label: 'ذكاء اصطناعي', value: 'ai' },
-        { label: 'Vibe Coding', value: 'vibe' },
-      ],
+      options: TOPICS.map((value) => ({ label: TOPIC_LABELS[value], value })),
     },
     { name: 'brief', type: 'textarea', label: 'نبذة عن المشروع', admin: { readOnly: true } },
     { name: 'visitorLocale', type: 'text', label: 'لغة الزائر', admin: { readOnly: true, position: 'sidebar' } },

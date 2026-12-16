@@ -3,8 +3,9 @@
 import { headers } from 'next/headers'
 import { getPayload, type Payload } from 'payload'
 import config from '@payload-config'
+import { inquiryEmail } from '@/emails/inquiry'
 import { isLocale } from '@/i18n/locales'
-import { parseInquiry, type InquiryField, type InquiryInput } from '@/lib/inquiry'
+import { isEmail, parseInquiry, type InquiryField } from '@/lib/inquiry'
 import { createRateLimiter } from '@/lib/rate-limit'
 
 export type InquiryResult = { status: 'ok' | 'limited' | 'error' } | { status: 'invalid'; fields: InquiryField[] }
@@ -12,15 +13,16 @@ export type InquiryResult = { status: 'ok' | 'limited' | 'error' } | { status: '
 const allow = createRateLimiter({ max: 5, windowMs: 10 * 60 * 1000 })
 
 /** Best effort: the request is already stored, so a mail problem must not look like a failed request. */
-async function notify(payload: Payload, inquiry: InquiryInput): Promise<void> {
+async function notify(payload: Payload, inquiry: Parameters<typeof inquiryEmail>[0]): Promise<void> {
   if (!process.env.SMTP_HOST) return
   try {
     const { contact } = await payload.findGlobal({ slug: 'site-settings' })
     if (!contact?.email) return
     await payload.sendEmail({
       to: contact.email,
-      subject: `M Creative — ${inquiry.name.replace(/[\r\n]+/g, ' ')} (${inquiry.topic})`,
-      text: [inquiry.name, inquiry.contact, inquiry.topic, '', inquiry.brief].join('\n'),
+      // The sender is a no-reply address, so "Reply" must go to the visitor.
+      ...(isEmail(inquiry.contact) ? { replyTo: { name: inquiry.name, address: inquiry.contact } } : {}),
+      ...inquiryEmail(inquiry),
     })
   } catch (err) {
     payload.logger.error({ err, msg: 'Contact form: the notification email failed' })
@@ -38,12 +40,14 @@ export async function submitInquiry(locale: string, data: FormData): Promise<Inq
   if (!allow(ip)) return { status: 'limited' }
 
   const payload = await getPayload({ config })
+  const visitorLocale = isLocale(locale) ? locale : undefined
+  let id: string
   try {
-    await payload.create({ collection: 'inquiries', data: { ...value, visitorLocale: isLocale(locale) ? locale : undefined, status: 'new' } })
+    ;({ id } = await payload.create({ collection: 'inquiries', data: { ...value, visitorLocale, status: 'new' } }))
   } catch (err) {
     payload.logger.error({ err, msg: 'Contact form: the request was not saved' })
     return { status: 'error' }
   }
-  await notify(payload, value)
+  await notify(payload, { ...value, id, visitorLocale })
   return { status: 'ok' }
 }

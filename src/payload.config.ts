@@ -77,7 +77,7 @@ export default buildConfig({
   // account at every start, and the whole site fails to start when that request fails.
   email: env.SMTP_HOST
     ? nodemailerAdapter({
-        defaultFromAddress: env.EMAIL_FROM_ADDRESS || 'no-reply@mcreative.example',
+        defaultFromAddress: env.EMAIL_FROM_ADDRESS || 'no-reply@mcreative.agency',
         defaultFromName: env.EMAIL_FROM_NAME || 'M Creative',
         transportOptions: {
           host: env.SMTP_HOST,
