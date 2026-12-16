@@ -37,9 +37,9 @@ export const Projects: CollectionConfig = {
         { label: 'تصميم', value: 'design' },
         { label: 'تطوير', value: 'development' },
       ],
-      admin: { description: 'يحدد الشارة على البطاقة وفلتر صفحة الأعمال' },
+      admin: { description: 'يحدد الشارة على البطاقة' },
     },
-    { name: 'category', type: 'text', localized: true, admin: { description: 'مثال: هوية بصرية، تصميم الويب' } },
+    { name: 'category', type: 'text', localized: true, admin: { description: 'يُستخدم لفلتر صفحة الأعمال — مثال: هوية بصرية، تصميم الويب' } },
     { name: 'client', type: 'text', admin: { description: 'اسم العميل (اختياري) — نفس القيمة بكل اللغات' } },
     { name: 'period', type: 'text', localized: true, label: 'الفترة', admin: { description: 'اختياري — مثال: 2024 - 2026' } },
     {

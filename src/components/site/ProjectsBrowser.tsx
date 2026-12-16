@@ -1,34 +1,35 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { Dictionary } from '@/i18n/dictionary'
 import type { Locale } from '@/i18n/locales'
-import type { Discipline, ProjectCardData } from '@/lib/projects'
+import { ALL_CATEGORY, categoryFilters, matchesCategory, resolveCategoryHash, type ProjectCardData } from '@/lib/projects'
 import { ProjectCard } from './ProjectCard'
 
-type Filter = 'all' | Discipline
-const isDiscipline = (value: string): value is Discipline => value === 'design' || value === 'development'
-
-/** The projects page: dark title band with the filter, then the grid. The filter is kept in the URL hash. */
+/** The projects page: dark title band with the category filter, then the grid. The filter is kept in the URL hash. */
 export function ProjectsBrowser({ projects, locale, dict }: { projects: ProjectCardData[]; locale: Locale; dict: Dictionary['projects'] }) {
-  const [filter, setFilter] = useState<Filter>('all')
+  const categories = useMemo(() => categoryFilters(projects), [projects])
+  const [filter, setFilter] = useState<string>(ALL_CATEGORY)
   const [announce, setAnnounce] = useState(false)
 
   useEffect(() => {
-    const hash = window.location.hash.slice(1)
+    const resolved = resolveCategoryHash(window.location.hash, categories)
     // The hash exists only in the browser: reading it during render would not match the server's HTML.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (isDiscipline(hash)) setFilter(hash)
-  }, [])
+    setFilter(resolved)
+  }, [categories])
 
-  const count = (key: Filter) => (key === 'all' ? projects.length : projects.filter((p) => p.discipline === key).length)
-  const chips = (['all', 'design', 'development'] as const).filter((key) => key === 'all' || count(key) > 0)
+  const chips = [
+    { key: ALL_CATEGORY, label: dict.all, count: projects.length },
+    ...categories.map(({ key, count }) => ({ key, label: key, count })),
+  ]
+  const activeCount = chips.find((chip) => chip.key === filter)?.count ?? projects.length
 
-  const choose = (key: Filter) => {
+  const choose = (key: string) => {
     setFilter(key)
     setAnnounce(true)
     const { pathname, search } = window.location
-    window.history.replaceState(window.history.state, '', `${pathname}${search}${key === 'all' ? '' : `#${key}`}`)
+    window.history.replaceState(window.history.state, '', `${pathname}${search}${key === ALL_CATEGORY ? '' : `#${encodeURIComponent(key)}`}`)
   }
 
   return (
@@ -40,9 +41,15 @@ export function ProjectsBrowser({ projects, locale, dict }: { projects: ProjectC
             <h1 className="on-dark page-title">{dict.title}</h1>
             <p className="sub">{dict.subtitle}</p>
             <div className="filter" role="group" aria-label={dict.filterLabel}>
-              {chips.map((key) => (
-                <button key={key} type="button" className="chip" aria-pressed={filter === key} onClick={() => choose(key)}>
-                  {dict[key]} <span className="chip-n num">{count(key)}</span>
+              {chips.map(({ key, label, count }) => (
+                <button
+                  key={key === ALL_CATEGORY ? 'all' : `cat:${key}`}
+                  type="button"
+                  className="chip"
+                  aria-pressed={filter === key}
+                  onClick={() => choose(key)}
+                >
+                  {label} <span className="chip-n num">{count}</span>
                 </button>
               ))}
             </div>
@@ -52,7 +59,7 @@ export function ProjectsBrowser({ projects, locale, dict }: { projects: ProjectC
       <section className="sec light">
         <div className="container stack">
           <p className="sr-only" role="status" aria-live="polite">
-            {announce && dict.filterStatus.replace('{count}', String(count(filter)))}
+            {announce && dict.filterStatus.replace('{count}', String(activeCount))}
           </p>
           {projects.length > 0 ? (
             <div className="proj-grid" id="proj-grid">
@@ -63,7 +70,7 @@ export function ProjectsBrowser({ projects, locale, dict }: { projects: ProjectC
                   index={i}
                   locale={locale}
                   dict={dict}
-                  hidden={filter !== 'all' && p.discipline !== filter}
+                  hidden={!matchesCategory(p, filter)}
                 />
               ))}
             </div>

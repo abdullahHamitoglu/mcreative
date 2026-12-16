@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { isContact, parseInquiry } from './inquiry'
 import { resolveNav } from './nav'
 import { mediaImage, normalizeUrl } from './payload-helpers'
-import { featuredFirst, galleryRows, mixed, toDetail } from './projects'
+import { ALL_CATEGORY, categoryFilters, featuredFirst, galleryRows, matchesCategory, mixed, resolveCategoryHash, toCard, toDetail } from './projects'
 import { createRateLimiter } from './rate-limit'
 import { resolveSiteUrl } from './site-url'
 import { metaDescription, plain, shortKashida, splitHighlight, splitTitle } from './text'
@@ -85,7 +85,41 @@ test('a description equal to the summary is not repeated', () => {
   const doc = { slug: 's', title: 'T', summary: 'Same', description: 'Same ', category: 'T', coverImage: 'id' } as unknown as Project
   assert.deepEqual(toDetail(doc).body, [])
   assert.equal(toDetail(doc).category, undefined)
+  assert.equal(toDetail(doc).filterCategory, 'T')
   assert.deepEqual(toDetail({ ...doc, description: 'One\n\nTwo' }).body, ['One', 'Two'])
+})
+
+test('category filters collect trimmed categories, keep projects whose title equals category, and resolve encoded hashes', () => {
+  const doc = (slug: string, title: string, category?: string) =>
+    toCard({ slug, title, summary: 'S', discipline: 'design', category, coverImage: 'id' } as unknown as Project)
+  const cards = [
+    doc('a', 'Waredly', 'تصميم الويب'),
+    doc('b', 'Hzaya', ' الهوية البصرية '),
+    doc('c', 'Social Media Design', 'Social Media Design'),
+    doc('d', 'Food Post', 'Social Media Design'),
+    doc('e', 'Logo Folio', 'الهوية البصرية'),
+    doc('f', 'Uncategorized', '   '),
+  ]
+
+  const filters = categoryFilters(cards)
+  assert.deepEqual(filters, [
+    { key: 'تصميم الويب', count: 1 },
+    { key: 'الهوية البصرية', count: 2 },
+    { key: 'Social Media Design', count: 2 },
+  ])
+  assert.equal(cards[2].category, undefined)
+  assert.deepEqual(
+    cards.filter((c) => matchesCategory(c, 'Social Media Design')).map((c) => c.slug),
+    ['c', 'd'],
+  )
+  assert.deepEqual(
+    cards.filter((c) => matchesCategory(c, ALL_CATEGORY)).map((c) => c.slug),
+    ['a', 'b', 'c', 'd', 'e', 'f'],
+  )
+  assert.equal(resolveCategoryHash(`#${encodeURIComponent('الهوية البصرية')}`, filters), 'الهوية البصرية')
+  assert.equal(resolveCategoryHash('#Social%20Media%20Design', filters), 'Social Media Design')
+  assert.equal(resolveCategoryHash('#design', filters), ALL_CATEGORY)
+  assert.equal(resolveCategoryHash('#%E0%A4%A', filters), ALL_CATEGORY)
 })
 
 test('consecutive phone screenshots share a row, only for development', () => {

@@ -8,10 +8,41 @@ export interface ProjectCardData {
   slug: string
   title: string
   category?: string
+  filterCategory?: string
   summary: string
   discipline: Discipline
   cover?: ImageData
   coverPosition: 'center' | 'left' | 'right'
+}
+
+export const ALL_CATEGORY = ''
+
+export function projectCategory(project: Pick<ProjectCardData, 'category' | 'filterCategory'>): string | undefined {
+  return (project.filterCategory ?? project.category)?.trim() || undefined
+}
+
+export function categoryFilters(projects: readonly Pick<ProjectCardData, 'category' | 'filterCategory'>[]): { key: string; count: number }[] {
+  const counts = new Map<string, number>()
+  for (const project of projects) {
+    const category = projectCategory(project)
+    if (category) counts.set(category, (counts.get(category) ?? 0) + 1)
+  }
+  return Array.from(counts, ([key, count]) => ({ key, count }))
+}
+
+export function matchesCategory(project: Pick<ProjectCardData, 'category' | 'filterCategory'>, filter: string): boolean {
+  return filter === ALL_CATEGORY || projectCategory(project) === filter
+}
+
+export function resolveCategoryHash(hash: string, categories: readonly { key: string }[]): string {
+  const raw = hash.startsWith('#') ? hash.slice(1) : hash
+  if (!raw) return ALL_CATEGORY
+  try {
+    const decoded = decodeURIComponent(raw).trim()
+    return categories.some((category) => category.key === decoded) ? decoded : ALL_CATEGORY
+  } catch {
+    return ALL_CATEGORY
+  }
 }
 
 export interface GalleryShot extends ImageData {
@@ -52,11 +83,13 @@ export function featuredFirst<T extends Sortable & { featured?: boolean | null }
 }
 
 export function toCard(doc: Project): ProjectCardData {
+  const rawCategory = doc.category?.trim() || undefined
   return {
     slug: doc.slug,
     title: doc.title,
-    // Development projects use the company as category: no duplicate line when it is also the title.
-    category: doc.category && doc.category !== doc.title ? doc.category : undefined,
+    // Hide the category label on the card when it duplicates the title, but keep rawCategory for filtering.
+    category: rawCategory && rawCategory !== doc.title.trim() ? rawCategory : undefined,
+    filterCategory: rawCategory,
     summary: doc.summary,
     discipline: doc.discipline === 'development' ? 'development' : 'design',
     cover: mediaImage(doc.coverImage, 'card'),

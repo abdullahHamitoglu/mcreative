@@ -281,7 +281,7 @@ select.input{appearance:none;-webkit-appearance:none;padding-inline-end:48px;bac
 .on-dark-meta .proj-cat{color:rgba(243,248,255,.8)}
 .crumb{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding-block:10px;font-size:15px;color:rgba(255,255,255,.8);border-radius:8px}
 .crumb:hover{color:var(--mc-white);text-decoration:underline;text-decoration-color:var(--mc-lime-l);text-underline-offset:6px}
-.filter{display:flex;flex-wrap:wrap;gap:12px;padding-top:16px}
+.filter{display:flex;flex-wrap:wrap;gap:12px;padding-top:16px;max-width:100%}
 .chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding-inline:20px;border-radius:999px;cursor:pointer;font-weight:500;font-size:16px;line-height:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);color:var(--mc-white);transition:background-color .3s var(--ease),color .3s var(--ease)}
 .chip:hover{background:rgba(255,255,255,.12)}
 .chip[aria-pressed="true"]{background:var(--mc-white);color:var(--mc-ink);border-color:var(--mc-white)}
