@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
+import { LEGAL_CONTENT } from '@/content/legal'
 import { SITE_DOMAIN } from '@/content/site'
 import { getDictionary, type Dictionary } from '@/i18n/dictionary'
 import type { Locale } from '@/i18n/locales'
@@ -22,6 +23,11 @@ function Footer({ site, locale, dict }: { site: SiteData; locale: Locale; dict: 
           <li>
             <Link href={`/${locale}/articles`}>{dict.nav}</Link>
           </li>
+          {(['privacy', 'terms'] as const).map((page) => (
+            <li key={page}>
+              <Link href={`/${locale}/${page}`}>{LEGAL_CONTENT[locale][page].title}</Link>
+            </li>
+          ))}
         </ul>
         {site.socials.length > 0 && (
           <ul className="footer-social">

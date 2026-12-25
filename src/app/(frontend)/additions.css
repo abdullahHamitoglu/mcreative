@@ -44,6 +44,8 @@ html[dir='ltr'] select.input{background-position:right 16px center}
 .footer-social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--mc-white);transition:background-color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
 .footer-social a:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
 .footer-social a svg{width:18px;height:18px;flex:none}
+/* Legal links made the row longer: keep it stacked until there is room for one line. */
+@media (max-width:1180px){.footer-in{flex-direction:column}}
 
 /* ============ Secondary pages (services, offers, markets, about, 404) ============ */
 .sec.light .sec-head h2{color:var(--mc-text)}

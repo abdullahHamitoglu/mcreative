@@ -7,7 +7,7 @@ import { siteUrl } from '@/lib/site-url'
 
 export const dynamic = 'force-dynamic'
 
-const PAGES = ['', '/projects', '/services', '/offers', '/markets', '/about', '/articles']
+const PAGES = ['', '/projects', '/services', '/offers', '/markets', '/about', '/articles', '/privacy', '/terms']
 
 type Entry = MetadataRoute.Sitemap[number]
 

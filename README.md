@@ -24,11 +24,11 @@ pnpm dev
 
 | المسار | المحتوى |
 |---|---|
-| `src/app/(frontend)/[locale]/` | الصفحات: الرئيسية، `projects`، `projects/[slug]`، `articles`، `articles/[slug]`، `services`، `offers`، `markets`، `about` |
+| `src/app/(frontend)/[locale]/` | الصفحات: الرئيسية، `projects`، `projects/[slug]`، `articles`، `articles/[slug]`، `services`، `offers`، `markets`، `about`، `privacy`، `terms` |
 | `src/app/(frontend)/site.css` | ملف التصميم المعتمد كما هو. الإضافات في `additions.css` (مبدّل اللغة والصفحات الداخلية) |
 | `src/app/(payload)/` | لوحة التحكم وواجهات Payload |
 | `src/components/site/` | مكوّنات الواجهة |
-| `src/content/` | النصوص الافتراضية لكل لغة |
+| `src/content/` | النصوص الافتراضية لكل لغة، ونصوص الخصوصية والشروط في `legal/` (تعديلها من الكود، مع تحديث `LEGAL_UPDATED`) |
 | `src/globals/` و`src/collections/` | نموذج المحتوى في Payload |
 | `src/scripts/` | `seed` و`import-projects` |
 | `src/emails/` | قوالب الإيميلات: إشعار نموذج التواصل وإعادة تعيين كلمة المرور. الإطار المشترك في `layout.ts` |
