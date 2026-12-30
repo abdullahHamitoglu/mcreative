@@ -1,7 +1,7 @@
 // The private ideas boards. This page is the same for every address and names no board: the link carries the
 // key after "#" (browsers never send that part), and board.js uses it to ask /api/board/<slug> for the content.
 
-const ASSET_VERSION = '2'
+const ASSET_VERSION = '3'
 const BASE = '/assets/board'
 
 const HTML = `<!doctype html>
