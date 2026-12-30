@@ -29,10 +29,18 @@ textarea{width:100%;display:block;resize:vertical}
 .i{border:1px solid var(--border);border-radius:12px;background:var(--card);margin-bottom:8px}
 .h{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;border:0;padding:12px 14px;border-radius:12px}
 .no{font-size:18px;font-weight:700;min-width:26px;color:var(--soft);font-variant-numeric:tabular-nums}
-.h b{display:block;font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.h .t{display:block;font-size:17px;line-height:1.45;overflow-wrap:anywhere}
 .h>span:nth-child(2){flex:1;min-width:0}
 .c{display:inline-block;font-size:13px;border:1px solid var(--border);border-radius:6px;padding:0 8px;margin-inline-end:6px;margin-top:4px}
 .hot,.go{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700}
+h2{font-size:17px;line-height:1.4;margin:22px 0 10px}
+h2 span{color:var(--soft);font-weight:400}
+.h .m,.said,.asked{display:block}
+.said,.asked{font-size:15px;line-height:1.5;margin-top:6px;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.wait .asked{color:var(--soft)}
+.said bdi.m{display:inline}
+.ask{border:2px solid var(--accent);border-radius:10px;padding:10px 12px}
+.took{margin-top:8px}
 .b{padding:0 14px 14px;border-top:1px solid var(--border)}
 .b p{margin:10px 0 0;overflow-wrap:anywhere;white-space:pre-line}
 .b p b,.lab{display:block;font-size:14px;color:var(--soft);font-weight:600}

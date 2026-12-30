@@ -46,6 +46,9 @@ const board = (idea: object, more: object[] = []) => ({
 test('a published board drops local files and refuses local paths and unsafe links', () => {
   const saved = boardInput.parse(board({ files: [['ملف', 'a/b.md']], src: [['موقع', 'https://example.com']] }))
   assert.ok(!('files' in saved.data.ideas[0]))
+  const at = '2026-12-30T17:04:00+03:00'
+  assert.deepEqual(boardInput.parse(board({ ask: { t: 'مين بيرد؟', at } })).data.ideas[0].ask, { t: 'مين بيرد؟', at })
+  assert.equal(boardInput.safeParse(board({ dec: { t: 'نعملها', at: '2026-12-30 17:04' } })).success, false)
   assert.equal(boardInput.safeParse(board({ d: 'شوف /Users/me/file' })).success, false)
   assert.equal(boardInput.safeParse(board({ src: [['x', 'javascript:alert(1)']] })).success, false)
   assert.equal(boardInput.safeParse(board({ img: 'data:image/svg+xml;base64,AAAA' })).success, false)

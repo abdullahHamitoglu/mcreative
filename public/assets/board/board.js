@@ -3,7 +3,7 @@
 ;(() => {
   'use strict'
 
-  const STATUS = { decide: 'بدها قرارك', doing: 'عم تنشغل', sched: 'مجدولة', later: 'مؤجّلة', done: 'خلصت', off: 'انشالت' }
+  const STATUS = { decide: 'ناطرة قرارك', doing: 'عم تنشغل', sched: 'مجدولة', later: 'مؤجّلة', done: 'خلصت', off: 'انشالت' }
   const PROGRESS = { new: 'وصل', doing: 'عم ننفّذ', done: 'تنفّذ', rejected: 'ما رح ننفّذه' }
   const OPEN = ['decide', 'doing', 'sched']
   const DEFAULT_OPTIONS = {
@@ -41,8 +41,9 @@
   let board = null
   let comments = []
   let version = ''
-  let tab = 'top'
+  let tab = 'owe'
   let open = 0
+  let openedAs = '' // the state of the open item when it was opened: it does not jump away after an answer
   let fullText = false
   let stale = false
   let waiting = false // new data arrived while the owner was typing
@@ -112,11 +113,35 @@
 
   const itemOf = (n) => board.data.ideas.find((x) => x.n === n)
   const entriesOf = (n) => comments.filter((c) => c.n === n)
-  /** The decision or "done" mark in force: not taken back, and given while the item was in its present state. */
-  const current = (x, type) => comments.findLast((c) => c.n === x.n && c.type === type && !c.undone && c.at === x.s && c.status !== 'rejected')
   const isOpen = (x) => OPEN.includes(x.s)
-  const isYours = (x) => x.you && isOpen(x) && !current(x, 'executed')
-  const optionsOf = (x) => (x.o?.length ? x.o : DEFAULT_OPTIONS[x.s] || OPTIONS)
+  const valid = (c) => !c.undone && c.status !== 'rejected'
+  const isNewQuestion = (x, time) => Boolean(x.ask) && time <= Date.parse(x.ask.at)
+
+  /** The last thing the owner said about an item, here or in the chat (x.dec), in any state of the item. */
+  function answerOf(x) {
+    const entry = entriesOf(x.n).findLast(valid)
+    const time = entry ? Date.parse(entry.createdAt) : 0
+    const said = x.dec ? Date.parse(x.dec.at) : 0
+    const takenBack = comments.some((c) => c.n === x.n && c.undone && Date.parse(c.createdAt) <= said && Date.parse(c.updatedAt) > said)
+    if (said > time && !takenBack) return { label: 'قرارك', text: x.dec.t, time: said }
+    if (!entry) return null
+    const label = { decision: 'قرارك', executed: 'علّمتها', comment: 'كتبت' }[entry.type]
+    return { label, text: entry.type === 'executed' ? 'تم التنفيذ' : entry.text, time, status: entry.status }
+  }
+
+  /** ask: answered before, one question left. wait: no answer yet. mine: answered, nothing left. "": needs no answer. */
+  function stateOf(x) {
+    const answer = answerOf(x)
+    if (x.ask && isNewQuestion(x, answer?.time || 0)) return 'ask'
+    return answer ? 'mine' : x.s === 'decide' ? 'wait' : ''
+  }
+
+  /** The button in force: with a newer question, only an answer to that question counts. */
+  const decisionOf = (x) => entriesOf(x.n).findLast((c) => c.type === 'decision' && valid(c) && !isNewQuestion(x, Date.parse(c.createdAt)))
+  const executedOf = (x) => entriesOf(x.n).findLast((c) => c.type === 'executed' && valid(c) && c.at === x.s)
+  /** Work for a person: not a question to answer, and not an answer the team is still acting on. */
+  const isYours = (x) => x.you && isOpen(x) && !executedOf(x) && !['ask', 'wait'].includes(stateOf(x)) && !['new', 'doing'].includes(answerOf(x)?.status)
+  const optionsOf = (x) => (x.o?.length ? x.o : x.ask ? [] : DEFAULT_OPTIONS[x.s] || OPTIONS)
 
   function put(comment) {
     const i = comments.findIndex((c) => c.id === comment.id)
@@ -218,18 +243,23 @@ ${c.reply ? `<div class="reply"><b>رد مدير الفريق</b>${esc(c.reply)}
   function body(x) {
     // Not "disabled": that would throw the keyboard focus away. saving() ignores a second press.
     const off = busy.has(x.n) ? ' aria-disabled="true"' : ''
-    const decision = current(x, 'decision')
-    const executed = current(x, 'executed')
+    const decision = decisionOf(x)
+    const executed = executedOf(x)
+    const options = optionsOf(x)
     const thread = entriesOf(x.n)
     const links = (x.src || []).filter((s) => /^https:\/\//.test(s[1]))
     return `<div class="b">${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.t)}">` : ''}
-${row('الفكرة', x.d)}${row(x.s === 'decide' ? 'شو بدها منك' : 'شو ناقصها', x.need)}${row('رأيي', x.rec)}${row('مين ماسكها', x.who)}
+${x.ask ? `<p class="ask"><b>${stateOf(x) === 'ask' ? 'باقي منك' : 'السؤال'}</b>${esc(x.ask.t)}</p>` : ''}
+${row('الفكرة', x.d)}${x.need === x.ask?.t ? '' : row(x.s === 'decide' ? 'شو بدها منك' : 'وين وصلنا', x.need)}${row('رأيي', x.rec)}${row('مين ماسكها', x.who)}
 ${x.text ? `<details${fullText ? ' open' : ''}><summary>النص كامل</summary><pre>${esc(x.text)}</pre></details>` : ''}
 ${links.map((s) => `<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`).join('')}
-<div class="lab">قرارك</div>
-<div class="r">${optionsOf(x)
-      .map((o, i) => `<button data-f="o${x.n}-${i}" data-a="${esc(o)}" aria-pressed="${decision?.text === o}"${off}>${esc(o)}</button>`)
-      .join('')}</div>${errorAt(x.n, 'decision')}
+${
+  options.length
+    ? `<div class="lab">${x.ask ? 'جوابك' : 'قرارك'}</div><div class="r">${options
+        .map((o, i) => `<button data-f="o${x.n}-${i}" data-a="${esc(o)}" aria-pressed="${decision?.text === o}"${off}>${esc(o)}</button>`)
+        .join('')}</div>`
+    : ''
+}${decision ? `<div class="r took"><span>قرارك: ${esc(decision.text)}</span><button data-f="d${x.n}" data-back="${esc(decision.id)}"${off}>تراجع</button></div>` : ''}${errorAt(x.n, 'decision')}
 ${
   isOpen(x)
     ? `<div class="lab">التنفيذ</div><div class="r">${
@@ -246,27 +276,55 @@ ${errorAt(x.n, 'comment')}
 <div class="r send"><button class="go" data-f="s${x.n}" data-send${off}>${off ? 'عم نحفظ…' : 'ابعت'}</button></div></div>`
   }
 
-  function chips(x) {
-    const decision = current(x, 'decision')
+  const day = (time) => new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'numeric' })
+
+  /** Under the title: where the item stands, what the owner said, and what is still asked. */
+  function summary(x) {
+    const state = stateOf(x)
+    const answer = answerOf(x)
     const n = entriesOf(x.n).filter((c) => c.type === 'comment').length
-    const label = current(x, 'executed') ? 'تم التنفيذ' : decision ? 'قرارك: ' + decision.text : STATUS[x.s]
     const count = n === 1 ? 'تعليق' : n === 2 ? 'تعليقين' : n < 11 ? n + ' تعليقات' : n + ' تعليق'
-    return `${x.flag ? `<span class="c hot">${esc(x.flag)}</span>` : ''}<span class="c">${esc(label)}</span>${n ? `<span class="c">${count}</span>` : ''}${esc(x.date || x.g)}`
+    const label = state === 'ask' ? 'باقي منك جواب' : state !== 'mine' ? STATUS[x.s] : answer.status === 'new' ? 'وصل، منبلّش فيه' : x.s === 'decide' ? 'عم ننفّذ' : STATUS[x.s]
+    const asked = state === 'ask' ? x.ask.t : state === 'wait' ? x.need : ''
+    return `<span class="m">${x.flag ? `<span class="c hot">${esc(x.flag)}</span>` : ''}<span class="c${state === 'ask' ? ' hot' : ''}">${esc(label)}</span>${n ? `<span class="c">${count}</span>` : ''}${esc(x.date || x.g)}</span>
+${answer ? `<span class="said"><b>✓ ${answer.label}:</b> <bdi>${esc(answer.text)}</bdi> <bdi class="m">${day(answer.time)}</bdi></span>` : ''}
+${asked ? `<span class="asked">${state === 'ask' ? '<b>باقي:</b> ' : ''}${esc(asked)}</span>` : ''}`
   }
 
-  function visible() {
+  const placeOf = (x) => (x.n === open && openedAs) || stateOf(x)
+  const byTop = (a, b) => (a.top || 99) - (b.top || 99)
+
+  /** The items to show, in groups: [heading, items]. */
+  function groups() {
     const q = $('q').value.trim()
-    const g = $('g').value
-    const inTab = (x) => (tab === 'top' ? x.top : tab === 'you' ? isYours(x) || (x.you && x.n === open) : tab === 'all' || x.s === tab)
-    const found = (x) => String(x.n) === q || (!/^\d+$/.test(q) && [x.t, x.d, x.g, x.need, x.text].join(' ').includes(q))
-    const list = board.data.ideas.filter((x) => (q || g ? (!g || x.g === g) && (!q || found(x)) : inTab(x)))
-    return tab === 'top' && !q && !g ? list.sort((a, b) => a.top - b.top) : list
+    const [kind, value] = [$('g').value.slice(0, 1), $('g').value.slice(2)]
+    const found = (x) => String(x.n) === q || (!/^\d+$/.test(q) && [x.t, x.d, x.g, x.need, x.text, x.ask?.t].join(' ').includes(q))
+    const all = board.data.ideas
+    if (q || kind) return [['', all.filter((x) => (!kind || (kind === 's' ? x.s : x.g) === value) && (!q || found(x)))]]
+    const by = (test) => all.filter(test).sort(byTop)
+    if (tab === 'owe')
+      return [
+        ['بلّشنا فيها، وباقي منك جواب', by((x) => placeOf(x) === 'ask')],
+        ['لسا ما قررت فيها', by((x) => placeOf(x) === 'wait')],
+      ]
+    if (tab === 'mine') {
+      const answered = by(answerOf).sort((a, b) => answerOf(b).time - answerOf(a).time)
+      const left = (x) => stateOf(x) === 'ask'
+      return [
+        ['ماشية، ما بدها منك شي', answered.filter((x) => !left(x) && isOpen(x))],
+        ['باقي منك جواب', answered.filter(left)],
+        ['خلصت أو تأجّلت', answered.filter((x) => !left(x) && !isOpen(x))],
+      ]
+    }
+    return [['', tab === 'you' ? all.filter((x) => isYours(x) || (x.you && x.n === open)) : all]]
   }
 
   function empty() {
-    if ($('q').value || $('g').value) return 'ما في فكرة بهالبحث. امسح الكلمة أو غيّر القسم.'
-    return tab === 'you' ? 'ما في شي عليكم هلأ.' : 'ما في شي هون هلأ.'
+    if ($('q').value || $('g').value) return 'ما في فكرة بهالبحث. امسح الكلمة أو غيّر الفلتر.'
+    return { owe: 'ما في شي معلّق عليك.', mine: 'لسا ما قررت بشي هون.', you: 'ما في شي عليكم هلأ.' }[tab] || 'ما في شي هون هلأ.'
   }
+
+  const card = (x) => `<div class="i ${stateOf(x)}" data-n="${x.n}"><button class="h" data-f="h${x.n}" aria-expanded="${open === x.n}"><span class="no">${x.n}</span><span><b class="t">${esc(x.t)}</b>${summary(x)}</span><span aria-hidden="true">${open === x.n ? '−' : '+'}</span></button>${open === x.n ? body(x) : ''}</div>`
 
   /** Draws everything again and puts the focus (and the caret) back where it was. */
   function render() {
@@ -276,20 +334,18 @@ ${errorAt(x.n, 'comment')}
     const caret = active?.tagName === 'TEXTAREA' ? [active.selectionStart, active.selectionEnd] : null
     const ideas = board.data.ideas
     const tabs = [
-      ['top', 'الأهم هلأ', ideas.filter((x) => x.top).length],
+      ['owe', 'معلّق عليك', ideas.filter((x) => ['ask', 'wait'].includes(stateOf(x))).length],
+      ['mine', 'قررت فيها', ideas.filter(answerOf).length],
       ['you', 'شغل عليكم', ideas.filter(isYours).length],
-      ...Object.entries(STATUS).map(([s, label]) => [s, label, ideas.filter((x) => x.s === s).length]),
       ['all', 'الكل', ideas.length],
-    ].filter(([id, , n]) => n || id === 'you' || id === tab)
+    ]
+    const filtered = $('q').value.trim() || $('g').value
 
     $('sub').textContent = subtitle()
-    $('tabs').innerHTML = tabs.map(([id, label, n]) => `<button data-f="tab-${id}" data-t="${id}" aria-pressed="${tab === id}">${label} ${n}</button>`).join('')
+    $('tabs').innerHTML = tabs.map(([id, label, n]) => `<button data-f="tab-${id}" data-t="${id}" aria-pressed="${!filtered && tab === id}">${label} ${n}</button>`).join('')
+    const shown = groups().filter(([, items]) => items.length)
     $('list').innerHTML =
-      visible()
-        .map(
-          (x) => `<div class="i" data-n="${x.n}"><button class="h" data-f="h${x.n}" aria-expanded="${open === x.n}"><span class="no">${x.n}</span><span><b>${esc(x.t)}</b><span class="m">${chips(x)}</span></span><span aria-hidden="true">${open === x.n ? '−' : '+'}</span></button>${open === x.n ? body(x) : ''}</div>`,
-        )
-        .join('') || `<p>${empty()}</p>`
+      shown.map(([heading, items]) => (heading ? `<h2>${heading} <span>${items.length}</span></h2>` : '') + items.map(card).join('')).join('') || `<p>${empty()}</p>`
 
     const again = focus && document.querySelector(`[data-f="${CSS.escape(focus)}"]`)
     if (again && again !== document.activeElement) {
@@ -305,12 +361,12 @@ ${errorAt(x.n, 'comment')}
     document.documentElement.dataset.font = font
     for (const [name, value] of Object.entries(colors)) document.documentElement.style.setProperty('--' + name, value)
 
+    const states = Object.keys(STATUS).filter((s) => s !== 'decide' && data.ideas.some((x) => x.s === s))
     const sections = [...new Set(data.ideas.map((x) => x.g))]
     $('app').innerHTML = `<h1>${esc(title)}</h1><div class="sub" id="sub"></div>
 <div class="tabs" id="tabs"></div>
-<div class="f"><input id="q" type="search" placeholder="دوّر بكلمة أو رقم" aria-label="دوّر"><select id="g" aria-label="القسم"><option value="">كل الأقسام</option>${sections.map((g) => `<option>${esc(g)}</option>`).join('')}</select></div>
+<div class="f"><input id="q" type="search" placeholder="دوّر بكلمة أو رقم" aria-label="دوّر"><select id="g" aria-label="فلتر"><option value="">كل البنود</option><optgroup label="الحالة">${states.map((s) => `<option value="s:${s}">${STATUS[s]}</option>`).join('')}</optgroup><optgroup label="القسم">${sections.map((g) => `<option value="g:${esc(g)}">${esc(g)}</option>`).join('')}</optgroup></select></div>
 <div id="list"></div>`
-    if (!data.ideas.some((x) => x.top)) tab = 'all'
 
     $('tabs').onclick = (e) => {
       const button = e.target.closest('[data-t]')
@@ -331,16 +387,15 @@ ${errorAt(x.n, 'comment')}
       if (!n || !button) return
       if (button.matches('.h')) {
         open = open === n ? 0 : n
+        openedAs = open ? stateOf(itemOf(n)) : ''
         fullText = false
         return render()
       }
       if ('send' in button.dataset) return sendComment(n)
       if ('done' in button.dataset) return sendEntry(n, 'executed')
       if (button.dataset.undo) return undo(n, button.dataset.undo, 'done')
-      if (button.dataset.a) {
-        const decision = current(itemOf(n), 'decision')
-        return decision?.text === button.dataset.a ? undo(n, decision.id, 'decision') : sendEntry(n, 'decision', button.dataset.a)
-      }
+      if (button.dataset.back) return undo(n, button.dataset.back, 'decision')
+      if (button.dataset.a && decisionOf(itemOf(n))?.text !== button.dataset.a) return sendEntry(n, 'decision', button.dataset.a)
     }
     list.oninput = (e) => {
       if (e.target.tagName !== 'TEXTAREA') return

@@ -21,6 +21,10 @@ const idea = z.object({
   flag: short,
   top: z.number().optional(),
   o: z.array(z.string().min(1).max(200)).max(12).optional(),
+  /** The question still open after the owner already answered, and when it was asked. */
+  ask: z.object({ t: z.string().min(1).max(400), at: z.string().datetime({ offset: true }) }).optional(),
+  /** The owner's last decision as the team recorded it, also when it was said in the chat. */
+  dec: z.object({ t: z.string().min(1).max(400), at: z.string().datetime({ offset: true }) }).optional(),
   /** Waits for a person, not for the team of agents. */
   you: z.boolean().optional(),
   text: z.string().max(60_000).optional(),
