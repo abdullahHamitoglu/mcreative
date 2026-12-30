@@ -76,6 +76,8 @@ export interface Config {
     projects: Project;
     articles: Article;
     inquiries: Inquiry;
+    boards: Board;
+    'board-comments': BoardComment;
     'payload-mcp-api-keys': PayloadMcpApiKey;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -92,6 +94,8 @@ export interface Config {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
+    boards: BoardsSelect<false> | BoardsSelect<true>;
+    'board-comments': BoardCommentsSelect<false> | BoardCommentsSelect<true>;
     'payload-mcp-api-keys': PayloadMcpApiKeysSelect<false> | PayloadMcpApiKeysSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -657,6 +661,49 @@ export interface Inquiry {
   createdAt: string;
 }
 /**
+ * لوحات الأفكار الخاصة. تُحدَّث من سكربت المزامنة فقط
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "boards".
+ */
+export interface Board {
+  id: string;
+  title: string;
+  slug: string;
+  data:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * تعليقات وقرارات لوحات الأفكار
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "board-comments".
+ */
+export interface BoardComment {
+  id: string;
+  board: string;
+  item: number;
+  itemStatus?: string | null;
+  type: 'comment' | 'decision' | 'executed';
+  text?: string | null;
+  author: string;
+  status: 'new' | 'doing' | 'done' | 'rejected';
+  reply?: string | null;
+  undone?: boolean | null;
+  entryKey: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * مفتاح لكل أداة ذكاء اصطناعي تتصل بالموقع (Claude، Cursor، OpenBot…). اضغط Generate new API key وانسخ المفتاح (يظهر مرة واحدة فقط) ثم احفظ، واتصل بالعنوان ‎/api/mcp‎ مع الترويسة ‎Authorization: Bearer <key>‎. الحذف وبيانات الزوار والمستخدمين مقفلة حتى تفعّلها.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -903,6 +950,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'inquiries';
         value: string | Inquiry;
+      } | null)
+    | ({
+        relationTo: 'boards';
+        value: string | Board;
+      } | null)
+    | ({
+        relationTo: 'board-comments';
+        value: string | BoardComment;
       } | null)
     | ({
         relationTo: 'payload-mcp-api-keys';
@@ -1279,6 +1334,35 @@ export interface InquiriesSelect<T extends boolean = true> {
   source?: T;
   visitorLocale?: T;
   status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "boards_select".
+ */
+export interface BoardsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  data?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "board-comments_select".
+ */
+export interface BoardCommentsSelect<T extends boolean = true> {
+  board?: T;
+  item?: T;
+  itemStatus?: T;
+  type?: T;
+  text?: T;
+  author?: T;
+  status?: T;
+  reply?: T;
+  undone?: T;
+  entryKey?: T;
   updatedAt?: T;
   createdAt?: T;
 }

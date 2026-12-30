@@ -14,6 +14,8 @@ import { Markets } from './collections/Markets'
 import { Projects } from './collections/Projects'
 import { Articles } from './collections/Articles'
 import { Inquiries } from './collections/Inquiries'
+import { BoardComments, Boards } from './collections/Boards'
+import { boardEndpoints } from './board/endpoints'
 import { SiteSettings } from './globals/SiteSettings'
 import { Homepage } from './globals/Homepage'
 import { AboutPage } from './globals/AboutPage'
@@ -58,9 +60,9 @@ export default buildConfig({
       ],
     },
   },
-  collections: [Users, Media, Services, Offers, Markets, Projects, Articles, Inquiries],
+  collections: [Users, Media, Services, Offers, Markets, Projects, Articles, Inquiries, Boards, BoardComments],
   globals: [SiteSettings, Homepage, AboutPage],
-  endpoints: [uploadEndpoint],
+  endpoints: [uploadEndpoint, ...boardEndpoints],
   plugins: [keepRowIdsPlugin, mcp],
   localization: {
     locales: [

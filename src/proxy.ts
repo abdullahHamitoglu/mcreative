@@ -32,6 +32,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except Next internals, Payload's own routes (admin/api), and static assets.
-  matcher: ['/((?!_next|admin|api|assets|favicon.ico|.*\\..*).*)'],
+  // Everything except Next internals, Payload's own routes (admin/api), the private boards, and static assets.
+  matcher: ['/((?!_next|admin|api|assets|board/|favicon.ico|.*\\..*).*)'],
 }

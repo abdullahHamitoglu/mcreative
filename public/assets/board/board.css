@@ -1,0 +1,59 @@
+@font-face{font-family:'KO Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/ko-sans-arabic-400.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200F,U+2010-2011,U+0020-0029,U+002A,U+002C-002E,U+0030-003B,U+003F,U+00A0,U+00A1,U+00B7,U+00BF,U+2022,U+2026}
+@font-face{font-family:'KO Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/ko-sans-arabic-500.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200F,U+2010-2011,U+0020-0029,U+002A,U+002C-002E,U+0030-003B,U+003F,U+00A0,U+00A1,U+00B7,U+00BF,U+2022,U+2026}
+@font-face{font-family:'KO Sans';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/ko-sans-arabic-700.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200F,U+2010-2011,U+0020-0029,U+002A,U+002C-002E,U+0030-003B,U+003F,U+00A0,U+00A1,U+00B7,U+00BF,U+2022,U+2026}
+@font-face{font-family:'Loew';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/loew-latin-400.woff2') format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Loew';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/loew-latin-500.woff2') format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Loew';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/loew-latin-700.woff2') format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/alexandria.woff2') format('woff2')}
+
+/* The look of the local ideas boards. board.js sets the colours of each board on :root. */
+:root{--accent:#D9DDE5;--ink:#141821;--press:#141821;--focus:#4C6FA8;--bg:#F5F6F8;--fg:#141821;--soft:#545C6B;--muted:#ECEEF2;--border:#CDD2DB;--card:#fff;--bad:#A3221B}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.65 'Loew','KO Sans',system-ui,sans-serif;color:var(--fg)}
+[data-font=alexandria] body{font-family:'Alexandria',system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:20px 14px 64px}
+h1{font-size:26px;line-height:1.3;margin:0}
+.sub,.m{color:var(--soft);font-size:14px}
+.gate{max-width:32ch;margin:28vh auto 0;text-align:center;font-size:18px}
+.gate button{margin-top:16px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border:1px solid var(--border);background:transparent;border-radius:10px;padding:6px 14px}
+button[aria-disabled=true]{cursor:progress;opacity:.6}
+:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+[aria-pressed=true]{background:var(--press);color:#fff;border-color:var(--press)}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.f input,.f select,textarea{border:1px solid var(--border);border-radius:10px;background:var(--card);padding:8px 12px;min-height:44px;flex:1 1 150px;min-width:0}
+textarea{width:100%;display:block;resize:vertical}
+.i{border:1px solid var(--border);border-radius:12px;background:var(--card);margin-bottom:8px}
+.h{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;border:0;padding:12px 14px;border-radius:12px}
+.no{font-size:18px;font-weight:700;min-width:26px;color:var(--soft);font-variant-numeric:tabular-nums}
+.h b{display:block;font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.h>span:nth-child(2){flex:1;min-width:0}
+.c{display:inline-block;font-size:13px;border:1px solid var(--border);border-radius:6px;padding:0 8px;margin-inline-end:6px;margin-top:4px}
+.hot,.go{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700}
+.b{padding:0 14px 14px;border-top:1px solid var(--border)}
+.b p{margin:10px 0 0;overflow-wrap:anywhere;white-space:pre-line}
+.b p b,.lab{display:block;font-size:14px;color:var(--soft);font-weight:600}
+.lab{margin:18px 0 6px}
+.r{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.b img{display:block;max-width:170px;border-radius:8px;margin-top:12px}
+.b a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px;margin-inline-end:16px}
+details{margin-top:8px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::before{content:'+';margin-inline-end:8px}
+[open]>summary::before{content:'−'}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;margin:0;padding:12px;background:var(--muted);border-radius:8px}
+.e{border-top:1px solid var(--border);padding:10px 0}
+.e:first-of-type{border-top:0;padding-top:0}
+.e .txt,.reply{white-space:pre-line;overflow-wrap:anywhere}
+.e .txt,.reply{unicode-bidi:plaintext}
+.e.off .txt{text-decoration:line-through;color:var(--soft)}
+.reply{background:var(--muted);border-radius:8px;padding:8px 12px;margin-top:6px}
+.reply b{display:block;font-size:14px;color:var(--soft);font-weight:600}
+.send{margin-top:8px}
+.err{color:var(--bad);font-weight:600}
+.note{border:1px solid var(--bad);border-radius:10px;padding:8px 12px;margin:12px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}

@@ -1,0 +1,27 @@
+{
+  "agent": [
+    "ae35c25d39f43e62d0217fca0d79030ebee4d029675b6c0aa5e4bd8966ef4431"
+  ],
+  "people": [
+    {
+      "board": "matt3am",
+      "author": "مؤمن",
+      "hash": "408b3416e9e19a5039bf6e4fdadc99a165e6f3778214f7b2f0a78d1899918a00"
+    },
+    {
+      "board": "m-creative",
+      "author": "مؤمن",
+      "hash": "56ab08c8c1997b75cd17e81f223c8870153a7a1e666a1829174195028f84f198"
+    },
+    {
+      "board": "muomen-designer",
+      "author": "مؤمن",
+      "hash": "6f93bdec90014924c47eb4c8260be99f6e52b9b945abaccc39febb3f369843c9"
+    },
+    {
+      "board": "aitoolsbrief",
+      "author": "مؤمن",
+      "hash": "b36e4f8b3a5d89a13d0b7835ce0dba2005ca62ddf995a63fe5d6371ac1a1901b"
+    }
+  ]
+}
